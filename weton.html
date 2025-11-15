@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Jiwa - Dashboard Weton & Neptu Jawa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- FONT & GLOBAL --- */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+        :root {
+            --primary-color: #8B5CF6;
+            --primary-light: #A78BFA;
+            --secondary-color: #F59E0B;
+            --accent-color: #EC4899;
+            --background-color: #0F172A;
+            --surface-color: #1E293B;
+            --on-surface-color: #F8FAFC;
+            --on-surface-variant: #CBD5E1;
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --border-color: #334155;
+            --shadow-light: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.2);
+            --shadow-heavy: 0 8px 24px rgba(0,0,0,0.3);
+            --radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient-primary: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary-color), #F97316);
+        }
+
+        [data-theme="light"] {
+            --primary-color: #7C3AED;
+            --primary-light: #8B5CF6;
+            --secondary-color: #D97706;
+            --accent-color: #DB2777;
+            --background-color: #F8FAFC;
+            --surface-color: #FFFFFF;
+            --on-surface-color: #1E293B;
+            --on-surface-variant: #475569;
+            --text-primary: #1E293B;
+            --text-secondary: #475569;
+            --border-color: #E2E8F0;
+            --shadow-light: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-medium: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-heavy: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a i {
+            margin-right: 8px;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .tiktok-btn {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+            transition: var(--transition);
+        }
+
+        .tiktok-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(139, 92, 246, 0.6);
+            color: white;
+        }
+
+        .tiktok-btn::after {
+            display: none;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 160px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease;
+        }
+
+        .motto {
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--primary-color);
+        }
+
+        .card-title .icon {
+            width: 32px;
+            height: 32px;
+            flex-shrink: 0;
+            background: var(--gradient-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .proverb {
+            display: block;
+            text-align: right;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- LAYOUT & CARDS --- */
+        .card {
+            background-color: var(--surface-color);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 24px;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-heavy);
+            transform: translateY(-5px);
+        }
+
+        /* --- FORM --- */
+        #input-section .card-title { 
+            margin-bottom: 24px; 
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 16px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            background-color: var(--surface-color);
+            color: var(--text-primary);
+            transition: var(--transition);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+        }
+
+        /* --- BUTTONS --- */
+        .button-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--gradient-secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--surface-color);
+            transform: translateY(-3px);
+        }
+
+        /* --- THEME TOGGLE --- */
+        .theme-toggle-wrapper {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .theme-toggle {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50px;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: var(--shadow-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .theme-toggle i {
+            font-size: 20px;
+        }
+
+        /* --- DASHBOARD RESULT --- */
+        #dashboard-result { 
+            display: none; 
+        }
+
+        .result-header {
+            text-align: center;
+            padding: 50px 40px;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .result-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="2" fill="white"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+
+        .result-header h2 {
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .result-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .result-header p strong {
+            color: var(--secondary-color);
+        }
+
+        /* --- VISUALIZATION --- */
+        .progress-container {
+            margin-top: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .progress-bar-container {
+            background-color: var(--border-color);
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%,
+                transparent
+            );
+            z-index: 1;
+            background-size: 20px 20px;
+            animation: move 1s linear infinite;
+            border-radius: 10px;
+        }
+
+        .result-section p {
+            color: var(--text-secondary);
+            margin-bottom: 0;
+            line-height: 1.7;
+        }
+
+        /* --- FOOTER --- */
+        .footer-message {
+            text-align: center;
+            margin-top: 40px;
+            padding: 32px;
+            font-family: 'Lora', serif;
+            font-style: italic;
+            color: var(--text-secondary);
+            background-color: var(--surface-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-light);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .footer-message::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-secondary);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 20px 20px;
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .result-header h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .motto {
+                font-size: 1.1rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 140px 0 60px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 24px;
+            }
+            
+            .result-header {
+                padding: 30px 20px;
+            }
+            
+            .result-header h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body {
+                background-color: #fff;
+                color: #000;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            .container {
+                margin: 0;
+                max-width: 100%;
+                padding: 0;
+            }
+            .theme-toggle-wrapper, .button-group, #input-section, nav {
+                display: none !important;
+            }
+            #dashboard-result {
+                display: block !important;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                break-inside: avoid;
+                margin-bottom: 20pt;
+                padding: 20pt;
+            }
+            .result-header {
+                background: none !important;
+                color: #000 !important;
+                border: 1px solid #ccc;
+            }
+            .result-header h2, .result-header p, .result-header strong {
+                color: #000 !important;
+            }
+            .card-title, .proverb {
+                color: #000 !important;
+            }
+            .progress-bar-container {
+                background-color: #eee;
+                border: 1px solid #ccc;
+            }
+            .progress-bar {
+                background: #333 !important;
+            }
+            .footer-message {
+                background: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Theme Toggle -->
+    <div class="theme-toggle-wrapper">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-moon"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-star-and-crescent"></i>Peta Jiwa
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> Tentang</a></li>
+                        <li><a href="#"><i class="fas fa-book"></i> Panduan</a></li>
+                        <li><a href="https://www.tiktok.com/@berkah.jawa" class="tiktok-btn" target="_blank">
+                            <i class="fab fa-tiktok"></i> TikTok Kami
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <h1>Peta Jiwa</h1>
+            <p class="motto">"Urip iku urup, urupé nggo urip-uripan."<br>(Hidup itu adalah api, apinya untuk saling menerangi kehidupan.)</p>
+        </section>
+
+        <main>
+            <!-- ============================================================= -->
+            <!-- BAGIAN INPUT: FORMULIR DATA PENGGUNA                          -->
+            <!-- ============================================================= -->
+            <section id="input-section">
+                <div class="card">
+                    <h2 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        Masukkan Data Anda
+                    </h2>
+                    <form id="weton-form">
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap:</label>
+                            <input type="text" id="nama" placeholder="Contoh: Budi Santoso" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tanggalLahir">Tanggal Lahir:</label>
+                            <input type="date" id="tanggalLahir" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="jenisKelamin">Jenis Kelamin:</label>
+                            <select id="jenisKelamin" required>
+                                <option value="">-- Pilih Jenis Kelamin --</option>
+                                <option value="L">Laki-laki</option>
+                                <option value="P">Perempuan</option>
+                            </select>
+                        </div>
+                        <div class="button-group">
+                            <button type="button" class="btn btn-primary pulse" id="calculateBtn">
+                                <i class="fas fa-calculator"></i> JELASAKAN PETA JIWAKU
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <!-- AKHIR BAGIAN INPUT -->
+
+            <!-- ============================================================= -->
+            <!-- BAGIAN HASIL: DASHBOARD ANALISIS (DITAMPILKAN OLEH JS)       -->
+            <!-- ============================================================= -->
+            <div id="dashboard-result">
+                <div class="result-header">
+                    <h2>Peta Jiwa Anda</h2>
+                    <p><strong>Nama:</strong> <span id="result-nama"></span></p>
+                    <p><strong>Weton:</strong> <span id="result-weton"></span> (Neptu: <span id="result-neptu"></span>)</p>
+                </div>
+
+                <div class="result-section card">
+                    <h3 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        Analisis Umum & Inti Karakter
+                    </h3>
+                    <p id="umum-content"></p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Kekuatan Karakter</span>
+                            <span id="umum-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar" id="umum-progress"></div></div>
+                    </div>
+                    <span class="proverb">"Wong wicaksana tinimbang wong sugih."</span>
+                </div>
+
+                <div class="result-section card">
+                    <h3 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        Aspek Rejeki & Keuangan
+                    </h3>
+                    <p id="rejeki-content"></p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Potensi Rejeki</span>
+                            <span id="rejeki-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar" id="rejeki-progress"></div></div>
+                    </div>
+                    <span class="proverb">"Rejeki iku kang paring, dudu kang golek."</span>
+                </div>
+
+                <div class="result-section card">
+                    <h3 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        Aspek Kesehatan
+                    </h3>
+                    <p id="kesehatan-content"></p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Tingkat Kesehatan</span>
+                            <span id="kesehatan-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar" id="kesehatan-progress"></div></div>
+                    </div>
+                    <span class="proverb">"Nduwur wekasane, ngisor amergane."</span>
+                </div>
+
+                <div class="result-section card">
+                    <h3 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        Aspek Jodoh & Kecocokan
+                    </h3>
+                    <p id="jodoh-content"></p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Kecocokan Jodoh</span>
+                            <span id="jodoh-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar" id="jodoh-progress"></div></div>
+                    </div>
+                    <span class="proverb">"Tresno iku jalaran saka kulino, crah iku jalaran saka kurang paham."</span>
+                </div>
+
+                <div class="result-section card">
+                    <h3 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        Aspek Pekerjaan & Karier
+                    </h3>
+                    <p id="pekerjaan-content"></p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Potensi Karier</span>
+                            <span id="pekerjaan-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar" id="pekerjaan-progress"></div></div>
+                    </div>
+                    <span class="proverb">"Golong gilig gotong royong."</span>
+                </div>
+
+                <div class="result-section card">
+                    <h3 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        Aspek Tantangan & Kelemahan
+                    </h3>
+                    <p id="tantangan-content"></p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Tingkat Tantangan</span>
+                            <span id="tantangan-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar" id="tantangan-progress"></div></div>
+                    </div>
+                    <span class="proverb">"Alon-alon waton kelakon."</span>
+                </div>
+
+                <div class="result-section card">
+                    <h3 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        Aspek Psikologis & Kesuksesan
+                    </h3>
+                    <p id="psikologis-content"></p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Kesiapan Psikologis</span>
+                            <span id="psikologis-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar" id="psikologis-progress"></div></div>
+                    </div>
+                    <span class="proverb">"Mikul dhuwur mendhem jero."</span>
+                </div>
+
+                <div class="result-section card">
+                    <h3 class="card-title">
+                        <div class="icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        Hari Baik & Hari Sial
+                    </h3>
+                    <p id="hari-baik-content"></p>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Kemujuran Hari</span>
+                            <span id="hari-baik-percent">90%</span>
+                        </div>
+                        <div class="progress-bar-container"><div class="progress-bar" id="hari-baik-progress"></div></div>
+                    </div>
+                    <span class="proverb">"Mangan ora mangan sing penting ngumpul."</span>
+                </div>
+
+                <div class="footer-message">
+                    <p><strong>"Weton lan Neptu iku mung pethikan, sandhangan pethik. Dadi manungsa kang becik iku pilihan. Usaha, doa, lan pasrah marang Pangéran iku kunci sing nyata."</strong></p>
+                    <p>(Weton dan Neptu hanyalah coretan, pakaian bayi. Menjadi manusia yang baik adalah pilihan. Usaha, doa, dan pasrah kepada Tuhan adalah kunci yang sesungguhnya.)</p>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="window.print()">
+                        <i class="fas fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                    <button class="btn btn-secondary" id="shareBtn">
+                        <i class="fas fa-share-alt"></i> Bagikan
+                    </button>
+                    <button class="btn btn-outline" id="resetBtn">
+                        <i class="fas fa-redo"></i> Hitung Ulang
+                    </button>
+                </div>
+            </div>
+            <!-- AKHIR BAGIAN HASIL -->
+        </main>
+    </div>
+
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    // --- THEME TOGGLE ---
+    const themeToggle = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme') || 'dark';
+    const themeIcon = themeToggle.querySelector('i');
+
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    if (currentTheme === 'light') {
+        themeIcon.className = 'fas fa-sun';
+    }
+
+    themeToggle.addEventListener('click', function() {
+        const theme = document.documentElement.getAttribute('data-theme');
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            localStorage.setItem('theme', 'light');
+            themeIcon.className = 'fas fa-sun';
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            themeIcon.className = 'fas fa-moon';
+        }
+    });
+
+    // --- HEADER SCROLL EFFECT ---
+    window.addEventListener('scroll', function() {
+        const header = document.getElementById('header');
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+
+    // --- DATA MASTER WETON & NEPTU ---
+    const dataHari = [
+        { nama: 'Minggu', neptu: 5 }, { nama: 'Senin', neptu: 4 }, { nama: 'Selasa', neptu: 3 },
+        { nama: 'Rabu', neptu: 7 }, { nama: 'Kamis', neptu: 8 }, { nama: 'Jumat', neptu: 6 }, { nama: 'Sabtu', neptu: 9 }
+    ];
+    const dataPasaran = [
+        { nama: 'Legi', neptu: 5 }, { nama: 'Pahing', neptu: 9 }, { nama: 'Pon', neptu: 7 },
+        { nama: 'Wage', neptu: 4 }, { nama: 'Kliwon', neptu: 8 }
+    ];
+
+    // --- DATABASE INTERPRETASI WETON (DENGAN TAMBAHAN PROGRESS) ---
+    const databaseWeton = {
+        "Minggu Legi": { 
+            neptu: 10, 
+            umum: "Memiliki jiwa besar, welas asih, dan suka menolong. Karismatik dan mudah disukai banyak orang. Namun, terkadang terlalu percaya pada orang lain sehingga mudah dimanfaatkan.", 
+            rejeki: "Rejeki mengalir deras dari berbagai arah, terutama dari bidang sosial, politik, atau seni. Keberuntungan sering datang tak terduga. Anda memiliki bakat alami dalam mengubah ide menjadi sumber penghasilan yang melimpah. Energi positif Anda menarik peluang finansial dari berbagai sumber, termasuk jaringan pertemanan yang luas. Investasi pada karya kreatif atau usaha yang membantu masyarakat akan membawa hasil luar biasa.", 
+            kesehatan: "Perlu menjaga kesehatan jantung dan sirkulasi darah. Rentan terhadap stres karena terlalu banyak memikirkan beban orang lain.", 
+            jodoh: "Sangat cocok dengan mereka yang lahir pada Selasa Kliwon, Rabu Legi, dan Kamis Wage. Mencari pasangan yang seimbang antara memberi dan menerima. Hubungan Anda akan penuh dengan kehangatan dan kepedulian. Pasangan ideal adalah seseorang yang menghargai kebaikan hati Anda namun juga mengingatkan untuk menjaga diri sendiri. Kecocokan tertinggi akan Anda temukan dengan seseorang yang memiliki nilai-nilai kemanusiaan yang sama tingginya.", 
+            pekerjaan: "Cocok sebagai pemimpin, diplomat, seniman, pekerja sosial, atau pengusaha yang bergerak di bidang jasa.", 
+            tantangan: "Tantangan terbesar adalah belajar mengatakan 'tidak' dan memprioritaskan diri sendiri. Cenderung menjadi orang yang terlalu baikan.", 
+            psikologis: "Memiliki empati yang tinggi. Definisi sukses adalah ketika bisa membahagiakan banyak orang. Kunci sukses adalah menjaga batasan pribadi.", 
+            hariBaik: "Hari baik untuk memulai usaha sosial, kampanye, atau aktivitas yang melibatkan banyak orang. Hindari membuat keputusan besar saat emosional.", 
+            progress: { umum: 90, rejeki: 95, kesehatan: 70, jodoh: 85, pekerjaan: 90, tantangan: 65, psikologis: 95, hariBaik: 80 } 
+        },
+        "Minggu Pahing": { 
+            neptu: 14, 
+            umum: "Pribadi yang keras kepala, mandiri, dan memiliki ambisi yang kuat. Bersemangat dan tidak mudah menyerah, namun terkadang egois dan sulit diatur.", 
+            rejeki: "Rezeki didapat melalui kerja keras dan perjuangan. Cocok untuk berwirausaha. Keuangan cenderung naik turun. Anda memiliki energi luar biasa untuk mencapai kesuksesan finansial, namun perlu belajar mengelola arus kas dengan lebih bijaksana. Investasi jangka panjang akan lebih menguntungkan daripada spekulasi jangka pendek. Pertimbangkan untuk diversifikasi portofolio investasi Anda.", 
+            kesehatan: "Perlu waspada terhadap tekanan darah tinggi dan masalah kepala (migrain). Emosi yang tidak terkendali bisa memengaruhi kesehatan.", 
+            jodoh: "Cocok dengan Jumat Pon, Sabtu Legi, dan Senin Wage. Pasangan yang saban dan bisa menenangkan adalah kunci harmoni. Dalam hubungan, Anda perlu belajar untuk lebih fleksibel dan mendengarkan. Pasangan ideal adalah seseorang yang dapat menyeimbangkan energi Anda yang kuat dengan ketenangan dan kebijaksanaan. Komunikasi terbuka akan menjadi fondasi hubungan yang kuat.", 
+            pekerjaan: "Pemimpin yang tegas, pengusaha, tentara, polisi, atau profesi yang membutuhkan keberanian dan ketegasan.", 
+            tantangan: "Harus belajar untuk lebih mendengarkan pendapat orang lain dan mengendalikan ego. Keras kepala bisa menjadi boomerang.", 
+            psikologis: "Memiliki mental juara. Sukses adalah mencapai puncak kekuasaan dan kemenangan. Kuncinya adalah belajar berkolaborasi.", 
+            hariBaik: "Hari baik untuk memulai proyek yang menantang, negosiasi yang keras, atau mengambil alih kepemimpinan. Hindari konfrontasi yang tidak perlu.", 
+            progress: { umum: 80, rejeki: 75, kesehatan: 60, jodoh: 70, pekerjaan: 85, tantangan: 85, psikologis: 80, hariBaik: 85 } 
+        },
+        "Minggu Pon": { 
+            neptu: 12, 
+            umum: "Pribadi yang cerdas, kreatif, dan memiliki imajinasi yang kuat. Suka belajar hal baru dan mudah beradaptasi. Namun, terkadang terlalu banyak mengkhayal dan kurang fokus.", 
+            rejeki: "Rezeki mengalir melalui ide-ide kreatif dan inovasi. Cocok untuk bisnis teknologi, desain, atau konten kreatif. Anda memiliki kemampuan unik untuk melihat peluang di mana orang lain tidak melihatnya. Investasi pada pengetahuan dan pengembangan diri akan memberikan imbal hasil tertinggi. Pertimbangkan untuk menciptakan produk atau layanan yang memecahkan masalah dengan cara yang belum pernah dipikirkan orang lain.", 
+            kesehatan: "Perlu menjaga kesehatan mental dan menghindari stres berlebihan. Rentan terhadap masalah tidur dan kecemasan.", 
+            jodoh: "Cocok dengan Selasa Wage, Rabu Pahing, dan Jumat Kliwon. Mencari pasangan yang intelektual dan mendukung minat Anda. Hubungan Anda akan penuh dengan percakapan yang menstimulasi dan petualangan intelektual. Pasangan ideal adalah seseorang yang menghargai kecerdasan Anda dan mendorong Anda untuk terus berkembang. Bersama-sama, Anda dapat menciptakan dunia yang kaya akan ide dan inovasi.", 
+            pekerjaan: "Cocok sebagai peneliti, desainer, penulis, programmer, atau profesi yang membutuhkan kreativitas dan pemecahan masalah.", 
+            tantangan: "Harus belajar untuk menyelesaikan apa yang sudah dimulai dan tidak mudah tergoda hal baru. Disiplin adalah kunci.", 
+            psikologis: "Memiliki pikiran terbuka dan rasa ingin tahu yang tinggi. Sukses adalah menemukan solusi inovatif untuk masalah kompleks.", 
+            hariBaik: "Hari baik untuk memulai proyek kreatif, belajar hal baru, atau membuat rencana jangka panjang. Hindari membuat keputusan terburu-buru.", 
+            progress: { umum: 85, rejeki: 80, kesehatan: 65, jodoh: 75, pekerjaan: 90, tantangan: 70, psikologis: 85, hariBaik: 75 } 
+        },
+        "Minggu Wage": { 
+            neptu: 9, 
+            umum: "Pribadi yang tenang, sabar, dan bijaksana. Suka merenung dan memiliki spiritualitas yang tinggi. Namun, terkadang terlalu pasif dan kurang ambisius.", 
+            rejeki: "Rezeki datang melalui jalur spiritual dan pekerjaan yang membutuhkan kesabaran. Cocok untuk konsultan spiritual, terapis, atau guru. Anda memiliki kemampuan alami untuk menciptakan stabilitas finansial melalui pendekatan yang tenang dan terukur. Investasi jangka panjang dan rencana pensiun akan menjadi prioritas Anda. Pertimbangkan untuk mencari sumber penghasilan yang sejalan dengan nilai-nilai spiritual Anda.", 
+            kesehatan: "Perlu menjaga kesehatan spiritual dan emosional. Rentan terhadap depresi jika terlalu banyak menyendiri.", 
+            jodoh: "Cocok dengan Selasa Kliwon, Rabu Legi, dan Kamis Pahing. Mencari pasangan yang seimbang antara spiritual dan praktis. Hubungan Anda akan didasarkan pada pemahaman mendalam dan koneksi spiritual. Pasangan ideal adalah seseorang yang menghargai kedamaian batin Anda dan mendukung praktik spiritual Anda. Bersama-sama, Anda dapat menciptakan hubungan yang harmonis dan bermakna.", 
+            pekerjaan: "Cocok sebagai konselor, guru spiritual, penasihat, atau profesi yang membutuhkan kesabaran dan kebijaksanaan.", 
+            tantangan: "Harus belajar untuk lebih proaktif dan mengambil inisiatif. Terlalu pasif bisa membuat Anda ketinggalan kesempatan.", 
+            psikologis: "Memiliki kedamaian batin dan kebijaksanaan. Sukses adalah mencapai harmoni antara batin dan dunia luar.", 
+            hariBaik: "Hari baik untuk meditasi, refleksi, atau kegiatan spiritual. Hindari membuat keputusan besar saat merasa tidak seimbang.", 
+            progress: { umum: 75, rejeki: 70, kesehatan: 75, jodoh: 80, pekerjaan: 75, tantangan: 60, psikologis: 90, hariBaik: 85 } 
+        },
+        "Minggu Kliwon": { 
+            neptu: 13, 
+            umum: "Pribadi yang karismatik, berpengaruh, dan memiliki bakat kepemimpinan. Suka menjadi pusat perhatian dan mudah menginspirasi orang lain. Namun, terkadang suka mengendalikan dan dominan.", 
+            rejeki: "Rezeki mengalir melalui posisi kepemimpinan dan pengaruh sosial. Cocok untuk manajemen tingkat tinggi, politik, atau publik speaking. Anda memiliki kemampuan alami untuk memimpin dan mengarahkan orang lain menuju kesuksesan finansial. Investasi pada jaringan relasi dan pengembangan kepemimpinan akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memungkinkan Anda menggunakan karisma dan pengaruh Anda.", 
+            kesehatan: "Perlu menjaga kesehatan jantung dan tekanan darah. Rentan terhadap stres karena terlalu banyak tanggung jawab.", 
+            jodoh: "Cocok dengan Selasa Legi, Rabu Wage, dan Jumat Pon. Mencari pasangan yang independen namun mendukung kepemimpinan Anda. Hubungan Anda akan dinamis dan penuh gairah. Pasangan ideal adalah seseorang yang menghargai kekuatan kepemimpinan Anda namun juga memiliki pendapatnya sendiri. Bersama-sama, Anda dapat menciptakan tim yang kuat dan saling mendukung.", 
+            pekerjaan: "Cocok sebagai CEO, politisi, pembicara publik, atau profesi yang membutuhkan kepemimpinan dan pengaruh.", 
+            tantangan: "Harus belajar untuk berbagi kekuasaan dan mendengarkan pendapat orang lain. Terlalu dominan bisa menciptakan konflik.", 
+            psikologis: "Memiliki karisma dan kepercayaan diri yang tinggi. Sukses adalah memimpin orang lain menuju tujuan bersama.", 
+            hariBaik: "Hari baik untuk memimpin rapat, memberikan presentasi, atau mengambil keputusan strategis. Hindari membuat keputusan tanpa konsultasi.", 
+            progress: { umum: 85, rejeki: 90, kesehatan: 65, jodoh: 75, pekerjaan: 95, tantangan: 80, psikologis: 85, hariBaik: 80 } 
+        },
+        "Senin Legi": { 
+            neptu: 9, 
+            umum: "Pemalu, tetapi sangat teliti dan rapi dalam pekerjaan. Setia dan bisa diandalkan. Namun, terkadang terlalu khawatir dan suka menunda pekerjaan.", 
+            rejeki: "Rejekinya perlu diupayakan dengan sungguh-sungguh. Datangnya tidak besar-besar amat, tapi cukup dan berkelanjutan. Anda memiliki kemampuan untuk menciptakan stabilitas finansial melalui pendekatan yang hati-hati dan terencana. Investasi jangka panjang dan rencana anggaran yang ketat akan membantu Anda mencapai tujuan finansial. Pertimbangkan untuk mencari sumber penghasilan yang memanfaatkan ketelitian dan perhatian Anda pada detail.", 
+            kesehatan: "Perlu menjaga kesehatan tulang dan persendian. Cenderung mudah lelah secara fisik.", 
+            jodoh: "Cocok dengan Rabu Kliwon, Kamis Pahing, dan Sabtu Wage. Butuh pasangan yang bisa memotivasi dan mendorongnya. Hubungan Anda akan didasarkan pada kepercayaan dan keamanan. Pasangan ideal adalah seseorang yang menghargai ketelitian Anda dan membantu Anda mengatasi kecemasan. Bersama-sama, Anda dapat menciptakan hubungan yang stabil dan saling mendukung.", 
+            pekerjaan: "Cocok sebagai staff administrasi, perencana, arsitek interior, atau bidang yang membutuhkan ketelitian dan kerapihan.", 
+            tantangan: "Harus melawan rasa malas dan kecenderungan untuk menunda. Percaya diri perlu ditingkatkan.", 
+            psikologis: "Perfeksionis. Sukses adalah menyelesaikan pekerjaan dengan sempurna. Kuncinya adalah memulai lebih awal.", 
+            hariBaik: "Hari baik untuk merapikan rumah, membuat rencana, atau memulai pekerjaan yang membutuhkan detail tinggi. Hindari prokrastinasi.", 
+            progress: { umum: 70, rejeki: 65, kesehatan: 60, jodoh: 70, pekerjaan: 85, tantangan: 75, psikologis: 80, hariBaik: 75 } 
+        },
+        "Senin Pahing": { 
+            neptu: 13, 
+            umum: "Pribadi yang ambisius, pekerja keras, dan memiliki disiplin tinggi. Suka menetapkan tujuan dan berusaha keras untuk mencapainya. Namun, terkadang terlalu kritis pada diri sendiri dan orang lain.", 
+            rejeki: "Rezeki didapat melalui kerja keras dan disiplin. Cocok untuk karir di bidang keuangan, manajemen, atau bisnis yang membutuhkan ketelitian. Anda memiliki kemampuan untuk mencapai kesuksesan finansial melalui pendekatan yang sistematis dan terukur. Investasi pada pendidikan dan pengembangan profesional akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memungkinkan Anda menggunakan kemampuan analitis dan perencanaan Anda.", 
+            kesehatan: "Perlu menjaga kesehatan pencernaan dan sistem saraf. Rentan terhadap stres karena terlalu banyak bekerja.", 
+            jodoh: "Cocok dengan Jumat Legi, Sabtu Pahing, dan Selasa Wage. Mencari pasangan yang mendukung ambisi namun mengingatkan untuk menikmati hidup. Hubungan Anda akan didasarkan pada tujuan bersama dan pencapaian. Pasangan ideal adalah seseorang yang menghargai etos kerja Anda namun juga membantu Anda menemukan keseimbangan. Bersama-sama, Anda dapat mencapai kesuksesan tanpa mengorbankan kebahagiaan.", 
+            pekerjaan: "Cocok sebagai manajer, analis keuangan, akuntan, atau profesi yang membutuhkan disiplin dan ketelitian.", 
+            tantangan: "Harus belajar untuk lebih fleksibel dan tidak terlalu keras pada diri sendiri. Terlalu kritis bisa menciptakan ketegangan.", 
+            psikologis: "Memiliki disiplin dan fokus yang tinggi. Sukses adalah mencapai tujuan yang telah ditetapkan dengan sempurna.", 
+            hariBaik: "Hari baik untuk membuat rencana keuangan, mengevaluasi proyek, atau memulai bisnis yang membutuhkan perencanaan matang. Hindari membuat keputusan terburu-buru.", 
+            progress: { umum: 80, rejeki: 85, kesehatan: 65, jodoh: 70, pekerjaan: 90, tantangan: 80, psikologis: 85, hariBaik: 80 } 
+        },
+        "Senin Pon": { 
+            neptu: 11, 
+            umum: "Pribadi yang ramah, komunikatif, dan mudah bergaul. Suka berinteraksi dengan orang lain dan memiliki jaringan pertemanan yang luas. Namun, terkadang terlalu banyak bicara dan kurang mendengarkan.", 
+            rejeki: "Rezeki mengalir melalui jaringan pertemanan dan kemampuan komunikasi. Cocok untuk penjualan, pemasaran, atau hubungan masyarakat. Anda memiliki kemampuan alami untuk membangun hubungan yang menguntungkan secara finansial. Investasi pada jaringan relasi dan pengembangan keterampilan komunikasi akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memanfaatkan kemampuan interpersonal Anda.", 
+            kesehatan: "Perlu menjaga kesehatan tenggorokan dan sistem pernapasan. Rentan terhadap masalah suara karena terlalu banyak bicara.", 
+            jodoh: "Cocok dengan Rabu Wage, Kamis Legi, dan Sabtu Kliwon. Mencari pasangan yang bisa menyeimbangkan kebutuhan akan interaksi sosial dan waktu pribadi. Hubungan Anda akan penuh dengan percakapan menarik dan kegiatan sosial. Pasangan ideal adalah seseorang yang menikmati interaksi sosial namun juga menghargai waktu berkualitas berdua. Bersama-sama, Anda dapat menciptakan kehidupan sosial yang kaya dan hubungan yang intim.", 
+            pekerjaan: "Cocok sebagai sales, marketing, public relations, atau profesi yang membutuhkan kemampuan komunikasi dan interpersonal.", 
+            tantangan: "Harus belajar untuk lebih mendengarkan dan tidak dominan dalam percakapan. Terlalu banyak bicara bisa membuat orang lain merasa tidak dihargai.", 
+            psikologis: "Memiliki kemampuan komunikasi dan kecerdasan sosial yang tinggi. Sukses adalah membangun hubungan yang saling menguntungkan.", 
+            hariBaik: "Hari baik untuk presentasi, pertemuan networking, atau aktivitas yang melibatkan interaksi sosial. Hindari membuat janji yang tidak bisa dipenuhi.", 
+            progress: { umum: 80, rejeki: 80, kesehatan: 70, jodoh: 75, pekerjaan: 85, tantangan: 70, psikologis: 85, hariBaik: 80 } 
+        },
+        "Senin Wage": { 
+            neptu: 8, 
+            umum: "Pribadi yang tenang, sabar, dan suka membantu orang lain. Memiliki empati yang tinggi dan mudah dipercaya. Namun, terkadang terlalu baik dan mudah dimanfaatkan.", 
+            rejeki: "Rezeki datang melalui pekerjaan yang membantu orang lain atau bidang jasa. Cocok untuk pekerja sosial, konselor, atau profesi kesehatan. Anda memiliki kemampuan untuk menciptakan stabilitas finansial melalui pendekatan yang penuh kasih dan layanan. Investasi pada pendidikan di bidang kemanusiaan atau kesehatan akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang sejalan dengan keinginan Anda untuk membantu orang lain.", 
+            kesehatan: "Perlu menjaga kesehatan emosional dan menghindari menanggung beban orang lain terlalu banyak. Rentan terhadap stres emosional.", 
+            jodoh: "Cocok dengan Rabu Legi, Kamis Pahing, dan Sabtu Kliwon. Mencari pasangan yang menghargai kebaikan hati Anda namun juga membantu Anda menjaga batasan. Hubungan Anda akan didasarkan pada kebaikan dan perhatian. Pasangan ideal adalah seseorang yang menghargai empati Anda namun juga membantu Anda memprioritaskan diri sendiri. Bersama-sama, Anda dapat menciptakan hubungan yang saling mendukung dan penuh kasih.", 
+            pekerjaan: "Cocok sebagai pekerja sosial, konselor, perawat, atau profesi yang membutuhkan empati dan kebaikan hati.", 
+            tantangan: "Harus belajar untuk mengatakan 'tidak' dan memprioritaskan diri sendiri. Terlalu baik bisa membuat Anda kelelahan.", 
+            psikologis: "Memiliki empati dan kebaikan hati yang tinggi. Sukses adalah membantu orang lain mencapai potensi mereka.", 
+            hariBaik: "Hari baik untuk kegiatan sukarela, membantu orang lain, atau pekerjaan yang membutuhkan empati. Hindari mengambil tanggung jawab yang bukan milik Anda.", 
+            progress: { umum: 75, rejeki: 70, kesehatan: 70, jodoh: 80, pekerjaan: 80, tantangan: 65, psikologis: 90, hariBaik: 85 } 
+        },
+        "Senin Kliwon": { 
+            neptu: 12, 
+            umum: "Pribadi yang kreatif, intuitif, dan memiliki spiritualitas yang tinggi. Suka menjelajahi dunia batin dan memiliki pemahaman mendalam tentang kehidupan. Namun, terkadang terlalu abstrak dan kurang praktis.", 
+            rejeki: "Rezeki mengalir melalui kreativitas dan spiritualitas. Cocok untuk seniman, penulis spiritual, atau konsultan metafisika. Anda memiliki kemampuan unik untuk menciptakan sumber penghasilan dari ide-ide yang tidak konvensional. Investasi pada pengembangan intuisi dan kreativitas akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memungkinkan Anda mengekspresikan sisi spiritual dan kreatif Anda.", 
+            kesehatan: "Perlu menjaga kesehatan mental dan spiritual. Rentan terhadap kecemasan dan pikiran yang terlalu abstrak.", 
+            jodoh: "Cocok dengan Rabu Pahing, Kamis Wage, dan Jumat Legi. Mencari pasangan yang memahami sisi spiritual dan kreatif Anda. Hubungan Anda akan didasarkan pada pemahaman mendalam dan koneksi spiritual. Pasangan ideal adalah seseorang yang menghargai intuisi Anda dan mendukung eksplorasi spiritual Anda. Bersama-sama, Anda dapat menciptakan hubungan yang bermakna dan transformatif.", 
+            pekerjaan: "Cocok sebagai seniman, penulis spiritual, konsultan metafisika, atau profesi yang membutuhkan kreativitas dan spiritualitas.", 
+            tantangan: "Harus belajar untuk lebih terhubung dengan dunia praktis dan menerapkan ide-ide kreatif. Terlalu abstrak bisa membuat kesulitan dalam kehidupan sehari-hari.", 
+            psikologis: "Memiliki intuisi dan kreativitas yang tinggi. Sukses adalah mengekspresikan kebenaran batin melalui karya kreatif.", 
+            hariBaik: "Hari baik untuk meditasi, aktivitas kreatif, atau eksplorasi spiritual. Hindari membuat keputusan besar saat merasa tidak terhubung dengan realitas.", 
+            progress: { umum: 80, rejeki: 75, kesehatan: 65, jodoh: 75, pekerjaan: 80, tantangan: 70, psikologis: 90, hariBaik: 85 } 
+        },
+        "Selasa Legi": { 
+            neptu: 8, 
+            umum: "Pribadi yang bersemangat, petualang, dan suka tantangan. Memiliki energi yang tinggi dan selalu siap untuk mencoba hal baru. Namun, terkadang terlalu impulsif dan kurang berpikir panjang.", 
+            rejeki: "Rezeki datang melalui petualangan dan pengambilan risiko. Cocok untuk wirausaha, petualang, atau profesi yang membutuhkan keberanian. Anda memiliki kemampuan untuk menciptakan peluang finansial melalui pendekatan yang berani dan inovatif. Investasi pada usaha yang berisiko namun memiliki potensi imbal hasil tinggi akan cocok untuk Anda. Pertimbangkan untuk mencari sumber penghasilan yang memungkinkan Anda mengeksplorasi petualangan dan tantangan baru.", 
+            kesehatan: "Perlu menjaga kesehatan fisik dan menghindari cedera karena terlalu banyak aktivitas fisik. Rentan terhadap kecelakaan karena terlalu bersemangat.", 
+            jodoh: "Cocok dengan Kamis Kliwon, Jumat Legi, dan Minggu Wage. Mencari pasangan yang menikmati petualangan namun juga membantu Anda berpikir lebih hati-hati. Hubungan Anda akan penuh dengan kegembiraan dan petualangan. Pasangan ideal adalah seseorang yang menikmati energi Anda namun juga membantu Anda membuat keputusan yang lebih bijaksana. Bersama-sama, Anda dapat menciptakan kehidupan yang penuh petualangan namun tetap stabil.", 
+            pekerjaan: "Cocok sebagai wirausaha, petualang, atlet, atau profesi yang membutuhkan keberanian dan semangat petualangan.", 
+            tantangan: "Harus belajar untuk berpikir panjang sebelum bertindak dan tidak terlalu impulsif. Terlalu bersemangat bisa membuat Anda mengabaikan risiko.", 
+            psikologis: "Memiliki energi dan semangat petualangan yang tinggi. Sukses adalah menaklukkan tantangan dan mengeksplorasi dunia.", 
+            hariBaik: "Hari baik untuk memulai petualangan, mencoba hal baru, atau mengambil risiko terukur. Hindari membuat keputusan besar tanpa pertimbangan matang.", 
+            progress: { umum: 80, rejeki: 75, kesehatan: 70, jodoh: 75, pekerjaan: 85, tantangan: 80, psikologis: 80, hariBaik: 75 } 
+        },
+        "Selasa Pahing": { 
+            neptu: 12, 
+            umum: "Pribadi yang ambisius, kompetitif, dan memiliki dorongan untuk menang. Suka tantangan dan selalu berusaha menjadi yang terbaik. Namun, terkadang terlalu agresif dan kurang sabar.", 
+            rejeki: "Rezeki didapat melalui kompetisi dan ambisi. Cocok untuk karir di bidang olahraga, bisnis kompetitif, atau penjualan. Anda memiliki kemampuan untuk mencapai kesuksesan finansial melalui pendekatan yang kompetitif dan ambisius. Investasi pada pengembangan keterampilan dan persaingan sehat akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memungkinkan Anda bersaing dan menunjukkan keunggulan Anda.", 
+            kesehatan: "Perlu menjaga kesehatan kardiovaskular dan mengelola stres. Rentan terhadap tekanan darah tinggi karena terlalu kompetitif.", 
+            jodoh: "Cocok dengan Kamis Legi, Jumat Pahing, dan Minggu Wage. Mencari pasangan yang mendukung ambisi Anda namun juga membantu Anda bersantai. Hubungan Anda akan dinamis dan penuh energi. Pasangan ideal adalah seseorang yang menghargai dorongan Anda namun juga membantu Anda menemukan keseimbangan. Bersama-sama, Anda dapat mencapai kesuksesan tanpa mengorbankan kesehatan hubungan.", 
+            pekerjaan: "Cocok sebagai atlet profesional, pengusaha kompetitif, sales top performer, atau profesi yang membutuhkan ambisi dan kompetitivitas.", 
+            tantangan: "Harus belajar untuk bersikap sportif dan menerima kekalahan. Terlalu agresif bisa menciptakan konflik.", 
+            psikologis: "Memiliki ambisi dan dorongan untuk menang yang tinggi. Sukses adalah menjadi yang terbaik dalam bidang yang dipilih.", 
+            hariBaik: "Hari baik untuk kompetisi, negosiasi yang ketat, atau menunjukkan keunggulan. Hindari konfrontasi yang tidak perlu.", 
+            progress: { umum: 85, rejeki: 85, kesehatan: 60, jodoh: 70, pekerjaan: 90, tantangan: 85, psikologis: 80, hariBaik: 80 } 
+        },
+        "Selasa Pon": { 
+            neptu: 10, 
+            umum: "Pribadi yang kreatif, ekspresif, dan suka menjadi pusat perhatian. Memiliki bakat seni dan kemampuan untuk menginspirasi orang lain. Namun, terkadang terlalu dramatis dan kurang realistis.", 
+            rejeki: "Rezeki mengalir melalui ekspresi kreatif dan bakat seni. Cocok untuk seniman, performer, atau profesi kreatif. Anda memiliki kemampuan unik untuk menciptakan sumber penghasilan dari bakat kreatif Anda. Investasi pada pengembangan bakat seni dan personal branding akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memungkinkan Anda mengekspresikan diri secara kreatif.", 
+            kesehatan: "Perlu menjaga kesehatan emosional dan menghindari mood swing. Rentan terhadap stres karena terlalu ekspresif.", 
+            jodoh: "Cocok dengan Kamis Wage, Jumat Kliwon, dan Minggu Legi. Mencari pasangan yang menghargai ekspresi kreatif Anda namun juga membantu Anda tetap realistis. Hubungan Anda akan penuh dengan ekspresi dan kreativitas. Pasangan ideal adalah seseorang yang menghargai bakat seni Anda dan mendukung ekspresi diri Anda. Bersama-sama, Anda dapat menciptakan kehidupan yang kaya akan seni dan emosi.", 
+            pekerjaan: "Cocok sebagai seniman, performer, aktor, atau profesi yang membutuhkan ekspresi kreatif dan bakat seni.", 
+            tantangan: "Harus belajar untuk lebih realistis dan tidak terlalu dramatis. Terlalu ekspresif bisa membuat kesulitan dalam situasi formal.", 
+            psikologis: "Memiliki kreativitas dan ekspresi diri yang tinggi. Sukses adalah mengekspresikan emosi dan ide melalui karya kreatif.", 
+            hariBaik: "Hari baik untuk pertunjukan, ekspresi kreatif, atau aktivitas yang melibatkan bakat seni. Hindari membuat keputusan besar saat emosi tidak stabil.", 
+            progress: { umum: 80, rejeki: 75, kesehatan: 65, jodoh: 75, pekerjaan: 85, tantangan: 75, psikologis: 85, hariBaik: 75 } 
+        },
+        "Selasa Wage": { 
+            neptu: 7, 
+            umum: "Pribadi yang tenang, reflektif, dan suka menyendiri. Memiliki kedalaman pemikiran dan kemampuan untuk menganalisis hal-hal kompleks. Namun, terkadang terlalu introvert dan sulit terhubung dengan orang lain.", 
+            rejeki: "Rezeki datang melalui analisis dan pemikiran mendalam. Cocok untuk peneliti, analis, atau profesi yang membutuhkan kedalaman pemikiran. Anda memiliki kemampuan untuk menciptakan stabilitas finansial melalui pendekatan yang analitis dan teliti. Investasi pada pengetahuan dan pengembangan intelektual akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memanfaatkan kemampuan analitis Anda.", 
+            kesehatan: "Perlu menjaga kesehatan mental dan menghindari isolasi sosial yang berlebihan. Rentan terhadap depresi karena terlalu banyak menyendiri.", 
+            jodoh: "Cocok dengan Kamis Legi, Jumat Pahing, dan Minggu Wage. Mencari pasangan yang menghargai kebutuhan akan waktu sendiri namun juga membantu Anda terhubung dengan orang lain. Hubungan Anda akan didasarkan pada pemahaman mendalam dan koneksi intelektual. Pasangan ideal adalah seseorang yang menghargai kedalaman pemikiran Anda namun juga membantu Anda terbuka pada orang lain. Bersama-sama, Anda dapat menciptakan hubungan yang kaya akan pemahaman dan pertumbuhan intelektual.", 
+            pekerjaan: "Cocok sebagai peneliti, analis, akademisi, atau profesi yang membutuhkan kedalaman pemikiran dan analisis.", 
+            tantangan: "Harus belajar untuk lebih terbuka pada orang lain dan tidak terlalu menyendiri. Terlalu introvert bisa membuat Anda kesepian.", 
+            psikologis: "Memiliki kedalaman pemikiran dan analisis yang tinggi. Sukses adalah memahami kompleksitas dunia melalui analisis mendalam.", 
+            hariBaik: "Hari baik untuk penelitian, analisis, atau aktivitas yang membutuhkan konsentrasi tinggi. Hindari membuat keputusan besar saat merasa terisolasi.", 
+            progress: { umum: 75, rejeki: 70, kesehatan: 65, jodoh: 70, pekerjaan: 85, tantangan: 75, psikologis: 85, hariBaik: 80 } 
+        },
+        "Selasa Kliwon": { 
+            neptu: 11, 
+            umum: "Pribadi yang karismatik, berpengaruh, dan memiliki bakat kepemimpinan spiritual. Suka menginspirasi orang lain dan membawa perubahan positif. Namun, terkadang terlalu idealis dan kurang praktis.", 
+            rejeki: "Rezeki mengalir melalui kepemimpinan spiritual dan pengaruh positif. Cocok untuk guru spiritual, motivator, atau pemimpin komunitas. Anda memiliki kemampuan unik untuk menciptakan sumber penghasilan dari pengaruh spiritual Anda. Investasi pada pengembangan diri dan jaringan spiritual akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang sejalan dengan misi spiritual Anda.", 
+            kesehatan: "Perlu menjaga kesehatan spiritual dan emosional. Rentan terhadap kelelahan emosional karena terlalu banyak membantu orang lain.", 
+            jodoh: "Cocok dengan Kamis Pahing, Jumat Wage, dan Minggu Legi. Mencari pasangan yang menghargai spiritualitas Anda namun juga membantu Anda tetap terhubung dengan dunia praktis. Hubungan Anda akan didasarkan pada pertumbuhan spiritual dan pengaruh positif. Pasangan ideal adalah seseorang yang menghargai misi spiritual Anda dan mendukung perjalanan Anda. Bersama-sama, Anda dapat menciptakan hubungan yang transformatif dan bermakna.", 
+            pekerjaan: "Cocok sebagai guru spiritual, motivator, pemimpin komunitas, atau profesi yang membutuhkan kepemimpinan spiritual dan pengaruh positif.", 
+            tantangan: "Harus belajar untuk lebih praktis dan tidak terlalu idealis. Terlalu spiritual bisa membuat kesulitan dalam kehidupan sehari-hari.", 
+            psikologis: "Memiliki spiritualitas dan pengaruh positif yang tinggi. Sukses adalah membawa perubahan positif dalam kehidupan orang lain.", 
+            hariBaik: "Hari baik untuk aktivitas spiritual, menginspirasi orang lain, atau memimpin komunitas. Hindari membuat keputusan besar saat terlalu idealis.", 
+            progress: { umum: 85, rejeki: 80, kesehatan: 70, jodoh: 75, pekerjaan: 85, tantangan: 75, psikologis: 90, hariBaik: 85 } 
+        },
+                "Rabu Legi": { 
+            neptu: 12, 
+            umum: "Pribadi yang cerdas, analitis, dan suka belajar. Memiliki rasa ingin tahu yang tinggi dan kemampuan untuk memecahkan masalah kompleks. Namun, terkadang terlalu kritis dan kurang sensitif pada perasaan orang lain.", 
+            rejeki: "Rezeki mengalir melalui kecerdasan dan kemampuan analitis. Cocok untuk konsultan, peneliti, atau profesi yang membutuhkan pemecahan masalah. Anda memiliki bakat luar biasa untuk mengidentifikasi peluang finansial yang tersembunyi melalui analisis mendalam. Investasi pada pengetahuan spesialis dan teknologi akan memberikan keuntungan kompetitif. Pertimbangkan untuk menciptakan produk atau layanan intelektual yang menawarkan solusi efisien untuk masalah kompleks.", 
+            kesehatan: "Perlu menjaga kesehatan saraf dan otak. Rentan terhadap kelelahan mental karena terlalu banyak berpikir.", 
+            jodoh: "Cocok dengan Jumat Kliwon, Sabtu Legi, dan Senin Wage. Mencari pasangan yang intelektual namun juga membantu Anda terhubung dengan emosi. Hubungan Anda akan didasarkan pada stimulasi mental dan pertumbuhan bersama. Pasangan ideal adalah seseorang yang menghargai kecerdasan Anda namun juga mengajarkan pentingnya perasaan. Bersama-sama, Anda dapat menciptakan hubungan yang seimbang antara pikiran dan hati.", 
+            pekerjaan: "Cocok sebagai konsultan, peneliti, analis, atau profesi yang membutuhkan kecerdasan analitis dan pemecahan masalah.", 
+            tantangan: "Harus belajar untuk lebih sensitif pada perasaan orang lain dan tidak terlalu kritis. Terlalu analitis bisa membuat Anda terkesan dingin.", 
+            psikologis: "Memiliki kecerdasan dan rasa ingin tahu yang tinggi. Sukses adalah memecahkan masalah kompleks dan menemukan kebenaran.", 
+            hariBaik: "Hari baik untuk penelitian, analisis, atau memecahkan masalah kompleks. Hindari membuat keputusan besar tanpa data yang cukup.", 
+            progress: { umum: 85, rejeki: 80, kesehatan: 70, jodoh: 75, pekerjaan: 90, tantangan: 75, psikologis: 85, hariBaik: 80 } 
+        },
+        "Rabu Pahing": { 
+            neptu: 16, 
+            umum: "Pribadi yang ambisius, pekerja keras, dan memiliki fokus yang kuat pada tujuan. Suka tantangan dan tidak mudah menyerah. Namun, terkadang terlalu fokus pada kerja dan mengabaikan aspek lain kehidupan.", 
+            rejeki: "Rezeki didapat melalui kerja keras dan fokus yang luar biasa. Cocok untuk wirausaha, manajer, atau profesi yang membutuhkan dedikasi tinggi. Anda memiliki energi yang luar biasa untuk membangun kekayaan melalui etos kerja yang tak kenal lelah. Investasi pada usaha yang membutuhkan ketekunan dan pembangunan jangka panjang akan sangat menguntungkan. Pertimbangkan untuk menciptakan sistem atau bisnis yang dapat berjalan otomatis setelah dibangun dengan kerja keras Anda.", 
+            kesehatan: "Perlu menjaga keseimbangan antara kerja dan istirahat. Rentan terhadap kelelahan kronis dan stres kerja.", 
+            jodoh: "Cocok dengan Jumat Legi, Sabtu Pahing, dan Senin Wage. Mencari pasangan yang mendukung ambisi Anda namun juga membantu Anda menikmati hidup. Hubungan Anda akan didasarkan pada tujuan bersama dan pencapaian. Pasangan ideal adalah seseorang yang menghargai etos kerja Anda namun juga mengingatkan untuk menikmati momen. Bersama-sama, Anda dapat mencapai kesuksesan besar tanpa mengorbankan kebahagiaan pribadi.", 
+            pekerjaan: "Cocok sebagai wirausaha, manajer tingkat tinggi, atau profesi yang membutuhkan dedikasi dan fokus tinggi.", 
+            tantangan: "Harus belajar untuk menyeimbangkan kerja dan kehidupan pribadi. Terlalu fokus pada kerja bisa membuat Anda kehilangan momen berharga.", 
+            psikologis: "Memiliki etos kerja dan fokus yang sangat tinggi. Sukses adalah mencapai tujuan melalui kerja keras dan dedikasi.", 
+            hariBaik: "Hari baik untuk memulai proyek besar, negosiasi bisnis, atau fokus pada pencapaian target. Hindari bekerja berlebihan tanpa istirahat.", 
+            progress: { umum: 85, rejeki: 90, kesehatan: 60, jodoh: 70, pekerjaan: 95, tantangan: 85, psikologis: 80, hariBaik: 75 } 
+        },
+        "Rabu Pon": { 
+            neptu: 14, 
+            umum: "Pribadi yang komunikatif, persuasif, dan memiliki kemampuan untuk mempengaruhi orang lain. Suka berinteraksi dan mudah beradaptasi. Namun, terkadang terlalu fleksibel dan kurang konsisten.", 
+            rejeki: "Rezeki mengalir melalui kemampuan komunikasi dan persuasi. Cocok untuk penjualan, negosiator, atau profesi yang membutuhkan pengaruh sosial. Anda memiliki bakat alami untuk menciptakan peluang finansial melalui jaringan dan kemampuan persuasi. Investasi pada pengembangan keterampilan komunikasi dan personal branding akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memanfaatkan kemampuan Anda untuk mempengaruhi dan meyakinkan orang lain.", 
+            kesehatan: "Perlu menjaga kesehatan tenggorokan dan sistem pernapasan. Rentan terhadap masalah suara karena terlalu banyak berbicara.", 
+            jodoh: "Cocok dengan Jumat Wage, Sabtu Pon, dan Senin Kliwon. Mencari pasangan yang menikmati interaksi sosial namun juga membantu Anda tetap konsisten. Hubungan Anda akan penuh dengan percakapan menarik dan kegiatan sosial. Pasangan ideal adalah seseorang yang menikmati kemampuan komunikasi Anda namun juga membantu Anda fokus pada tujuan jangka panjang. Bersama-sama, Anda dapat menciptakan kehidupan sosial yang kaya dan hubungan yang stabil.", 
+            pekerjaan: "Cocok sebagai penjual, negosiator, public speaker, atau profesi yang membutuhkan kemampuan komunikasi dan persuasi.", 
+            tantangan: "Harus belajar untuk lebih konsisten dan tidak terlalu mudah berubah pendapat. Terlalu fleksibel bisa membuat Anda dianggap tidak dapat diandalkan.", 
+            psikologis: "Memiliki kemampuan komunikasi dan persuasi yang tinggi. Sukses adalah mempengaruhi orang lain untuk mencapai tujuan bersama.", 
+            hariBaik: "Hari baik untuk presentasi, negosiasi, atau aktivitas yang melibatkan interaksi sosial. Hindari membuat janji yang tidak bisa Anda pertahankan.", 
+            progress: { umum: 80, rejeki: 85, kesehatan: 70, jodoh: 75, pekerjaan: 90, tantangan: 75, psikologis: 85, hariBaik: 80 } 
+        },
+                "Rabu Wage": { 
+            neptu: 11, 
+            umum: "Pribadi yang kreatif, intuitif, dan memiliki imajinasi yang kuat. Suka menjelajahi ide-ide baru dan memiliki perspektif yang unik. Namun, terkadang terlalu abstrak dan kurang praktis.", 
+            rejeki: "Rezeki mengalir melalui kreativitas dan imajinasi. Cocok untuk seniman, desainer, atau profesi kreatif. Anda memiliki kemampuan unik untuk menciptakan sumber penghasilan dari ide-ide inovatif. Investasi pada pengembangan kreativitas dan teknologi kreatif akan memberikan imbal hasil tertinggi. Pertimbangkan untuk menciptakan produk atau layanan yang memecahkan masalah dengan cara yang belum pernah dipikirkan orang lain.", 
+            kesehatan: "Perlu menjaga kesehatan mental dan menghindari stres kreatif. Rentan terhadap kecemasan karena terlalu banyak ide.", 
+            jodoh: "Cocok dengan Jumat Legi, Sabtu Wage, dan Senin Kliwon. Mencari pasangan yang menghargai kreativitas Anda namun juga membantu Anda menerapkan ide. Hubungan Anda akan didasarkan pada ekspresi kreatif dan pertumbuhan bersama. Pasangan ideal adalah seseorang yang menghargai imajinasi Anda dan membantu mewujudkan ide-ide Anda. Bersama-sama, Anda dapat menciptakan kehidupan yang kaya akan kreativitas dan inovasi.", 
+            pekerjaan: "Cocok sebagai seniman, desainer, penulis, atau profesi yang membutuhkan kreativitas dan imajinasi.", 
+            tantangan: "Harus belajar untuk lebih praktis dan menerapkan ide-ide kreatif. Terlalu abstrak bisa membuat kesulitan dalam kehidupan sehari-hari.", 
+            psikologis: "Memiliki kreativitas dan imajinasi yang tinggi. Sukses adalah mengekspresikan ide-ide unik melalui karya kreatif.", 
+            hariBaik: "Hari baik untuk aktivitas kreatif, brainstorming, atau mengekspresikan ide. Hindari membuat keputusan besar saat terlalu banyak ide yang belum terorganisir.", 
+            progress: { umum: 80, rejeki: 75, kesehatan: 65, jodoh: 75, pekerjaan: 85, tantangan: 75, psikologis: 85, hariBaik: 75 } 
+        },
+        "Rabu Kliwon": { 
+            neptu: 15, 
+            umum: "Pribadi yang karismatik, berpengaruh, dan memiliki bakat kepemimpinan alami. Suka menginspirasi orang lain dan mudah menjadi pusat perhatian. Namun, terkadang terlalu dominan dan suka mengendalikan.", 
+            rejeki: "Rezeki mengalir melalui kepemimpinan dan pengaruh sosial. Cocok untuk manajemen tingkat tinggi, politik, atau publik speaking. Anda memiliki kemampuan luar biasa untuk memimpin orang lain menuju kesuksesan finansial kolektif. Investasi pada pengembangan kepemimpinan dan jaringan relasi akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memungkinkan Anda menggunakan karisma dan kemampuan memimpin untuk menginspirasi tim.", 
+            kesehatan: "Perlu menjaga kesehatan jantung dan tekanan darah. Rentan terhadap stres karena terlalu banyak tanggung jawab.", 
+            jodoh: "Cocok dengan Jumat Pon, Sabtu Kliwon, dan Senin Legi. Mencari pasangan yang independen namun mendukung kepemimpinan Anda. Hubungan Anda akan dinamis dan penuh gairah. Pasangan ideal adalah seseorang yang menghargai kekuatan kepemimpinan Anda namun juga memiliki pendapatnya sendiri. Bersama-sama, Anda dapat menciptakan tim yang kuat dan saling mendukung.", 
+            pekerjaan: "Cocok sebagai CEO, politisi, pembicara publik, atau profesi yang membutuhkan kepemimpinan dan pengaruh.", 
+            tantangan: "Harus belajar untuk berbagi kekuasaan dan mendengarkan pendapat orang lain. Terlalu dominan bisa menciptakan konflik.", 
+            psikologis: "Memiliki karisma dan kemampuan kepemimpinan yang tinggi. Sukses adalah memimpin orang lain menuju tujuan bersama.", 
+            hariBaik: "Hari baik untuk memimpin rapat, memberikan presentasi, atau mengambil keputusan strategis. Hindari membuat keputusan tanpa konsultasi.", 
+            progress: { umum: 85, rejeki: 90, kesehatan: 65, jodoh: 75, pekerjaan: 95, tantangan: 80, psikologis: 85, hariBaik: 80 } 
+        },
+        "Kamis Legi": { 
+            neptu: 13, 
+            umum: "Pribadi yang welas asih, suka menolong, dan memiliki kepekaan emosional yang tinggi. Suka menjaga keharmonisan dan mudah empati. Namun, terkadang terlalu sensitif dan mudah terluka.", 
+            rejeki: "Rezeki datang melalui pekerjaan yang membantu orang lain atau bidang jasa. Cocok untuk pekerja sosial, konselor, atau profesi kesehatan. Anda memiliki kemampuan untuk menciptakan stabilitas finansial melalui pendekatan yang penuh kasih dan layanan. Investasi pada pendidikan di bidang kemanusiaan atau kesehatan akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang sejalan dengan keinginan Anda untuk membantu orang lain.", 
+            kesehatan: "Perlu menjaga kesehatan emosional dan menghindari menanggung beban emosional orang lain terlalu banyak. Rentan terhadap stres emosional.", 
+            jodoh: "Cocok dengan Sabtu Legi, Minggu Pahing, dan Selasa Wage. Mencari pasangan yang menghargai kepekaan Anda namun juga membantu Anda menjadi lebih kuat. Hubungan Anda akan didasarkan pada kebaikan dan perhatian. Pasangan ideal adalah seseorang yang menghargai empati Anda namun juga membantu Anda menjaga batasan emosional. Bersama-sama, Anda dapat menciptakan hubungan yang saling mendukung dan penuh kasih.", 
+            pekerjaan: "Cocok sebagai pekerja sosial, konselor, perawat, atau profesi yang membutuhkan empati dan kebaikan hati.", 
+            tantangan: "Harus belajar untuk mengatakan 'tidak' dan memprioritaskan diri sendiri. Terlalu sensitif bisa membuat Anda mudah terluka.", 
+            psikologis: "Memiliki empati dan kepekaan emosional yang tinggi. Sukses adalah membantu orang lain dan menciptakan keharmonisan.", 
+            hariBaik: "Hari baik untuk kegiatan sukarela, membantu orang lain, atau pekerjaan yang membutuhkan empati. Hindari mengambil tanggung jawab emosional yang bukan milik Anda.", 
+            progress: { umum: 75, rejeki: 70, kesehatan: 70, jodoh: 80, pekerjaan: 80, tantangan: 65, psikologis: 90, hariBaik: 85 } 
+        },
+        "Kamis Pahing": { 
+            neptu: 17, 
+            umum: "Pribadi yang ambisius, praktis, dan memiliki fokus yang kuat pada materi. Suka mencapai kestabilan finansial dan memiliki kemampuan untuk mengelola sumber daya dengan baik. Namun, terkadang terlalu materialistis dan mengabaikan aspek spiritual.", 
+            rejeki: "Rezeki didapat melalui manajemen keuangan yang baik dan investasi praktis. Cocok untuk bankir, manajer keuangan, atau pengusaha di bidang material. Anda memiliki bakat alami untuk mengelola keuangan dan menciptakan kekayaan melalui pendekatan yang sistematis dan praktis. Investasi pada properti, saham, atau instrumen keuangan lainnya akan sangat menguntungkan. Pertimbangkan untuk menciptakan sistem keuangan yang stabil dan berkelanjutan.", 
+            kesehatan: "Perlu menjaga kesehatan fisik dan menghindari stres karena terlalu fokus pada materi. Rentan terhadap masalah pencernaan dan metabolisme.", 
+            jodoh: "Cocok dengan Sabtu Pahing, Minggu Legi, dan Selasa Wage. Mencari pasangan yang mendukung tujuan finansial Anda namun juga membantu Anda menemukan keseimbangan spiritual. Hubungan Anda akan didasarkan pada tujuan materi dan kestabilan. Pasangan ideal adalah seseorang yang menghargai ambisi finansial Anda namun juga mengingatkan pentingnya aspek non-materi. Bersama-sama, Anda dapat mencapai kestabilan finansial tanpa mengorbankan kebahagiaan spiritual.", 
+            pekerjaan: "Cocok sebagai bankir, manajer keuangan, pengusaha, atau profesi yang membutuhkan kemampuan manajemen keuangan.", 
+            tantangan: "Harus belajar untuk menyeimbangkan aspek materi dan spiritual. Terlalu materialistis bisa membuat Anda kehilangan makna hidup.", 
+            psikologis: "Memiliki fokus pada materi dan kestabilan finansial yang tinggi. Sukses adalah mencapai kebebasan finansial dan kestabilan materi.", 
+            hariBaik: "Hari baik untuk investasi, manajemen keuangan, atau kegiatan yang berkaitan dengan materi. Hindari membuat keputusan besar hanya berdasarkan pertimbangan materi.", 
+            progress: { umum: 80, rejeki: 95, kesehatan: 65, jodoh: 70, pekerjaan: 90, tantangan: 75, psikologis: 75, hariBaik: 80 } 
+        },
+        "Kamis Pon": { 
+            neptu: 15, 
+            umum: "Pribadi yang kreatif, komunikatif, dan memiliki kemampuan untuk menghubungkan ide-ide berbeda. Suka menjelajahi pengetahuan dan memiliki perspektif yang luas. Namun, terkadang terlalu banyak ide dan kurang fokus.", 
+            rejeki: "Rezeki mengalir melalui kreativitas dan kemampuan menghubungkan ide. Cocok untuk wirausaha kreatif, pemasaran, atau profesi yang membutuhkan pemikiran inovatif. Anda memiliki kemampuan unik untuk mengidentifikasi peluang finansial dengan menghubungkan konsep yang berbeda. Investasi pada teknologi kreatif dan pemasaran inovatif akan memberikan imbal hasil tertinggi. Pertimbangkan untuk menciptakan bisnis yang menggabungkan berbagai bidang pengetahuan.", 
+            kesehatan: "Perlu menjaga kesehatan mental dan menghindari stres karena terlalu banyak ide. Rentan terhadap kecemasan dan sulit tidur.", 
+            jodoh: "Cocok dengan Sabtu Pon, Minggu Wage, dan Selasa Kliwon. Mencari pasangan yang menikmati kekayaan ide Anda namun juga membantu Anda fokus. Hubungan Anda akan penuh dengan percakapan menarik dan eksplorasi intelektual. Pasangan ideal adalah seseorang yang menghargai kreativitas Anda dan membantu Anda mengimplementasikan ide-ide terbaik. Bersama-sama, Anda dapat menciptakan kehidupan yang kaya akan inovasi dan pertumbuhan.", 
+            pekerjaan: "Cocok sebagai wirausaha kreatif, pemasar, atau profesi yang membutuhkan kemampuan menghubungkan ide dan pemikiran inovatif.", 
+            tantangan: "Harus belajar untuk fokus pada satu ide pada satu waktu dan tidak terlalu menyebar. Terlalu banyak ide bisa membuat Anda tidak menyelesaikan apa-apa.", 
+            psikologis: "Memiliki kreativitas dan kemampuan menghubungkan ide yang tinggi. Sukses adalah menemukan solusi inovatif dengan menggabungkan konsep berbeda.", 
+            hariBaik: "Hari baik untuk brainstorming, eksplorasi ide, atau kegiatan kreatif. Hindari membuat keputusan besar saat terlalu banyak ide yang belum terorganisir.", 
+            progress: { umum: 80, rejeki: 80, kesehatan: 65, jodoh: 75, pekerjaan: 85, tantangan: 75, psikologis: 85, hariBaik: 75 } 
+        },
+        "Kamis Wage": { 
+            neptu: 12, 
+            umum: "Pribadi yang praktis, terorganisir, dan memiliki kemampuan untuk merencanakan dengan baik. Suka menciptakan struktur dan ketertiban. Namun, terkadang terlalu kaku dan kurang fleksibel.", 
+            rejeki: "Rezeki didapat melalui perencanaan yang baik dan manajemen yang efisien. Cocok untuk manajer, administrator, atau profesi yang membutuhkan organisasi. Anda memiliki kemampuan untuk menciptakan stabilitas finansial melalui pendekatan yang terstruktur dan efisien. Investasi pada perencanaan keuangan dan manajemen aset akan memberikan imbal hasil tertinggi. Pertimbangkan untuk menciptakan sistem atau bisnis yang berjalan dengan efisien dan terorganisir.", 
+            kesehatan: "Perlu menjaga kesehatan fisik dan menghindari stres karena terlalu fokus pada ketertiban. Rentan terhadap masalah otot dan tulang karena terlalu kaku.", 
+            jodoh: "Cocok dengan Sabtu Wage, Minggu Kliwon, dan Selasa Legi. Mencari pasangan yang menghargai struktur yang Anda ciptakan namun juga membantu Anda lebih fleksibel. Hubungan Anda akan didasarkan pada kestabilan dan keamanan. Pasangan ideal adalah seseorang yang menghargai kemampuan perencanaan Anda namun juga membawa spontanitas dalam hubungan. Bersama-sama, Anda dapat menciptakan kehidupan yang terstruktur namun tetap fleksibel.", 
+            pekerjaan: "Cocok sebagai manajer, administrator, atau profesi yang membutuhkan organisasi dan perencanaan yang baik.", 
+            tantangan: "Harus belajar untuk lebih fleksibel dan beradaptasi dengan perubahan. Terlalu kaku bisa membuat Anda kesulitan menghadapi situasi tak terduga.", 
+            psikologis: "Memiliki kemampuan organisasi dan perencanaan yang tinggi. Sukses adalah menciptakan struktur dan ketertiban dari kekacauan.", 
+            hariBaik: "Hari baik untuk perencanaan, organisasi, atau kegiatan yang membutuhkan struktur. Hindari membuat keputusan besar saat terlalu kaku dan tidak fleksibel.", 
+            progress: { umum: 75, rejeki: 80, kesehatan: 70, jodoh: 75, pekerjaan: 85, tantangan: 70, psikologis: 75, hariBaik: 80 } 
+        },
+        "Kamis Kliwon": { 
+            neptu: 16, 
+            umum: "Pribadi yang karismatik, intuitif, dan memiliki pengaruh spiritual yang kuat. Suka menginspirasi orang lain dan membawa perubahan positif. Namun, terkadang terlalu idealis dan kurang praktis.", 
+            rejeki: "Rezeki mengalir melalui pengaruh spiritual dan kemampuan menginspirasi. Cocok untuk guru spiritual, motivator, atau pemimpin komunitas. Anda memiliki kemampuan unik untuk menciptakan sumber penghasilan dari pengaruh spiritual Anda. Investasi pada pengembangan diri dan jaringan spiritual akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang sejalan dengan misi spiritual Anda.", 
+            kesehatan: "Perlu menjaga kesehatan spiritual dan emosional. Rentan terhadap kelelahan emosional karena terlalu banyak membantu orang lain.", 
+            jodoh: "Cocok dengan Sabtu Kliwon, Minggu Pon, dan Selasa Pahing. Mencari pasangan yang menghargai spiritualitas Anda namun juga membantu Anda tetap terhubung dengan dunia praktis. Hubungan Anda akan didasarkan pada pertumbuhan spiritual dan pengaruh positif. Pasangan ideal adalah seseorang yang menghargai misi spiritual Anda dan mendukung perjalanan Anda. Bersama-sama, Anda dapat menciptakan hubungan yang transformatif dan bermakna.", 
+            pekerjaan: "Cocok sebagai guru spiritual, motivator, pemimpin komunitas, atau profesi yang membutuhkan kepemimpinan spiritual dan pengaruh positif.", 
+            tantangan: "Harus belajar untuk lebih praktis dan tidak terlalu idealis. Terlalu spiritual bisa membuat kesulitan dalam kehidupan sehari-hari.", 
+            psikologis: "Memiliki spiritualitas dan pengaruh positif yang tinggi. Sukses adalah membawa perubahan positif dalam kehidupan orang lain.", 
+            hariBaik: "Hari baik untuk aktivitas spiritual, menginspirasi orang lain, atau memimpin komunitas. Hindari membuat keputusan besar saat terlalu idealis.", 
+            progress: { umum: 85, rejeki: 80, kesehatan: 70, jodoh: 75, pekerjaan: 85, tantangan: 75, psikologis: 90, hariBaik: 85 } 
+        },
+        "Jumat Legi": { 
+            neptu: 11, 
+            umum: "Pribadi yang tenang, sabar, dan memiliki spiritualitas yang tinggi. Suka merenung dan memiliki pemahaman mendalam tentang kehidupan. Namun, terkadang terlalu pasif dan kurang ambisius.", 
+            rejeki: "Rezeki datang melalui jalur spiritual dan pekerjaan yang membutuhkan kesabaran. Cocok untuk konsultan spiritual, terapis, atau guru. Anda memiliki kemampuan alami untuk menciptakan stabilitas finansial melalui pendekatan yang tenang dan terukur. Investasi jangka panjang dan rencana pensiun akan menjadi prioritas Anda. Pertimbangkan untuk mencari sumber penghasilan yang sejalan dengan nilai-nilai spiritual Anda.", 
+            kesehatan: "Perlu menjaga kesehatan spiritual dan emosional. Rentan terhadap depresi jika terlalu banyak menyendiri.", 
+            jodoh: "Cocok dengan Minggu Legi, Senin Pahing, dan Rabu Wage. Mencari pasangan yang seimbang antara spiritual dan praktis. Hubungan Anda akan didasarkan pada pemahaman mendalam dan koneksi spiritual. Pasangan ideal adalah seseorang yang menghargai kedamaian batin Anda dan mendukung praktik spiritual Anda. Bersama-sama, Anda dapat menciptakan hubungan yang harmonis dan bermakna.", 
+            pekerjaan: "Cocok sebagai konselor, guru spiritual, penasihat, atau profesi yang membutuhkan kesabaran dan kebijaksanaan.", 
+            tantangan: "Harus belajar untuk lebih proaktif dan mengambil inisiatif. Terlalu pasif bisa membuat Anda ketinggalan kesempatan.", 
+            psikologis: "Memiliki kedamaian batin dan kebijaksanaan. Sukses adalah mencapai harmoni antara batin dan dunia luar.", 
+            hariBaik: "Hari baik untuk meditasi, refleksi, atau kegiatan spiritual. Hindari membuat keputusan besar saat merasa tidak seimbang.", 
+            progress: { umum: 75, rejeki: 70, kesehatan: 75, jodoh: 80, pekerjaan: 75, tantangan: 60, psikologis: 90, hariBaik: 85 } 
+        },
+        "Jumat Pahing": { 
+            neptu: 15, 
+            umum: "Pribadi yang cerdas, analitis, dan memiliki rasa ingin tahu yang tinggi. Suka belajar dan memecahkan masalah kompleks. Namun, terkadang terlalu kritis dan kurang sensitif pada perasaan orang lain.", 
+            rejeki: "Rezeki mengalir melalui kecerdasan dan kemampuan analitis. Cocok untuk konsultan, peneliti, atau profesi yang membutuhkan pemecahan masalah. Anda memiliki bakat luar biasa untuk mengidentifikasi peluang finansial yang tersembunyi melalui analisis mendalam. Investasi pada pengetahuan spesialis dan teknologi akan memberikan keuntungan kompetitif. Pertimbangkan untuk menciptakan produk atau layanan intelektual yang menawarkan solusi efisien untuk masalah kompleks.", 
+            kesehatan: "Perlu menjaga kesehatan saraf dan otak. Rentan terhadap kelelahan mental karena terlalu banyak berpikir.", 
+            jodoh: "Cocok dengan Minggu Pahing, Senin Legi, dan Rabu Kliwon. Mencari pasangan yang intelektual namun juga membantu Anda terhubung dengan emosi. Hubungan Anda akan didasarkan pada stimulasi mental dan pertumbuhan bersama. Pasangan ideal adalah seseorang yang menghargai kecerdasan Anda namun juga mengajarkan pentingnya perasaan. Bersama-sama, Anda dapat menciptakan hubungan yang seimbang antara pikiran dan hati.", 
+            pekerjaan: "Cocok sebagai konsultan, peneliti, analis, atau profesi yang membutuhkan kecerdasan analitis dan pemecahan masalah.", 
+            tantangan: "Harus belajar untuk lebih sensitif pada perasaan orang lain dan tidak terlalu kritis. Terlalu analitis bisa membuat Anda terkesan dingin.", 
+            psikologis: "Memiliki kecerdasan dan rasa ingin tahu yang tinggi. Sukses adalah memecahkan masalah kompleks dan menemukan kebenaran.", 
+            hariBaik: "Hari baik untuk penelitian, analisis, atau memecahkan masalah kompleks. Hindari membuat keputusan besar tanpa data yang cukup.", 
+            progress: { umum: 85, rejeki: 80, kesehatan: 70, jodoh: 75, pekerjaan: 90, tantangan: 75, psikologis: 85, hariBaik: 80 } 
+        },
+        "Jumat Pon": { 
+            neptu: 13, 
+            umum: "Pribadi yang komunikatif, persuasif, dan memiliki kemampuan untuk mempengaruhi orang lain. Suka berinteraksi dan mudah beradaptasi. Namun, terkadang terlalu fleksibel dan kurang konsisten.", 
+            rejeki: "Rezeki mengalir melalui kemampuan komunikasi dan persuasi. Cocok untuk penjualan, negosiator, atau profesi yang membutuhkan pengaruh sosial. Anda memiliki bakat alami untuk menciptakan peluang finansial melalui jaringan dan kemampuan persuasi. Investasi pada pengembangan keterampilan komunikasi dan personal branding akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memanfaatkan kemampuan Anda untuk mempengaruhi dan meyakinkan orang lain.", 
+            kesehatan: "Perlu menjaga kesehatan tenggorokan dan sistem pernapasan. Rentan terhadap masalah suara karena terlalu banyak berbicara.", 
+            jodoh: "Cocok dengan Minggu Pon, Senin Wage, dan Rabu Legi. Mencari pasangan yang menikmati interaksi sosial namun juga membantu Anda tetap konsisten. Hubungan Anda akan penuh dengan percakapan menarik dan kegiatan sosial. Pasangan ideal adalah seseorang yang menikmati kemampuan komunikasi Anda namun juga membantu Anda fokus pada tujuan jangka panjang. Bersama-sama, Anda dapat menciptakan kehidupan sosial yang kaya dan hubungan yang stabil.", 
+            pekerjaan: "Cocok sebagai penjual, negosiator, public speaker, atau profesi yang membutuhkan kemampuan komunikasi dan persuasi.", 
+            tantangan: "Harus belajar untuk lebih konsisten dan tidak terlalu mudah berubah pendapat. Terlalu fleksibel bisa membuat Anda dianggap tidak dapat diandalkan.", 
+            psikologis: "Memiliki kemampuan komunikasi dan persuasi yang tinggi. Sukses adalah mempengaruhi orang lain untuk mencapai tujuan bersama.", 
+            hariBaik: "Hari baik untuk presentasi, negosiasi, atau aktivitas yang melibatkan interaksi sosial. Hindari membuat janji yang tidak bisa Anda pertahankan.", 
+            progress: { umum: 80, rejeki: 85, kesehatan: 70, jodoh: 75, pekerjaan: 90, tantangan: 75, psikologis: 85, hariBaik: 80 } 
+        },
+        "Jumat Wage": { 
+            neptu: 10, 
+            umum: "Pribadi yang kreatif, intuitif, dan memiliki imajinasi yang kuat. Suka menjelajahi ide-ide baru dan memiliki perspektif yang unik. Namun, terkadang terlalu abstrak dan kurang praktis.", 
+            rejeki: "Rezeki mengalir melalui kreativitas dan imajinasi. Cocok untuk seniman, desainer, atau profesi kreatif. Anda memiliki kemampuan unik untuk menciptakan sumber penghasilan dari ide-ide inovatif. Investasi pada pengembangan kreativitas dan teknologi kreatif akan memberikan imbal hasil tertinggi. Pertimbangkan untuk menciptakan produk atau layanan yang memecahkan masalah dengan cara yang belum pernah dipikirkan orang lain.", 
+            kesehatan: "Perlu menjaga kesehatan mental dan menghindari stres kreatif. Rentan terhadap kecemasan karena terlalu banyak ide.", 
+            jodoh: "Cocok dengan Minggu Wage, Senin Kliwon, dan Rabu Pahing. Mencari pasangan yang menghargai kreativitas Anda namun juga membantu Anda menerapkan ide. Hubungan Anda akan didasarkan pada ekspresi kreatif dan pertumbuhan bersama. Pasangan ideal adalah seseorang yang menghargai imajinasi Anda dan membantu mewujudkan ide-ide Anda. Bersama-sama, Anda dapat menciptakan kehidupan yang kaya akan kreativitas dan inovasi.", 
+            pekerjaan: "Cocok sebagai seniman, desainer, penulis, atau profesi yang membutuhkan kreativitas dan imajinasi.", 
+            tantangan: "Harus belajar untuk lebih praktis dan menerapkan ide-ide kreatif. Terlalu abstrak bisa membuat kesulitan dalam kehidupan sehari-hari.", 
+            psikologis: "Memiliki kreativitas dan imajinasi yang tinggi. Sukses adalah mengekspresikan ide-ide unik melalui karya kreatif.", 
+            hariBaik: "Hari baik untuk aktivitas kreatif, brainstorming, atau mengekspresikan ide. Hindari membuat keputusan besar saat terlalu banyak ide yang belum terorganisir.", 
+            progress: { umum: 80, rejeki: 75, kesehatan: 65, jodoh: 75, pekerjaan: 85, tantangan: 75, psikologis: 85, hariBaik: 75 } 
+        },
+        "Jumat Kliwon": { 
+            neptu: 14, 
+            umum: "Pribadi yang karismatik, berpengaruh, dan memiliki bakat kepemimpinan alami. Suka menginspirasi orang lain dan mudah menjadi pusat perhatian. Namun, terkadang terlalu dominan dan suka mengendalikan.", 
+            rejeki: "Rezeki mengalir melalui kepemimpinan dan pengaruh sosial. Cocok untuk manajemen tingkat tinggi, politik, atau publik speaking. Anda memiliki kemampuan luar biasa untuk memimpin orang lain menuju kesuksesan finansial kolektif. Investasi pada pengembangan kepemimpinan dan jaringan relasi akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang memungkinkan Anda menggunakan karisma dan kemampuan memimpin untuk menginspirasi tim.", 
+            kesehatan: "Perlu menjaga kesehatan jantung dan tekanan darah. Rentan terhadap stres karena terlalu banyak tanggung jawab.", 
+            jodoh: "Cocok dengan Minggu Kliwon, Senin Pon, dan Rabu Legi. Mencari pasangan yang independen namun mendukung kepemimpinan Anda. Hubungan Anda akan dinamis dan penuh gairah. Pasangan ideal adalah seseorang yang menghargai kekuatan kepemimpinan Anda namun juga memiliki pendapatnya sendiri. Bersama-sama, Anda dapat menciptakan tim yang kuat dan saling mendukung.", 
+            pekerjaan: "Cocok sebagai CEO, politisi, pembicara publik, atau profesi yang membutuhkan kepemimpinan dan pengaruh.", 
+            tantangan: "Harus belajar untuk berbagi kekuasaan dan mendengarkan pendapat orang lain. Terlalu dominan bisa menciptakan konflik.", 
+            psikologis: "Memiliki karisma dan kemampuan kepemimpinan yang tinggi. Sukses adalah memimpin orang lain menuju tujuan bersama.", 
+            hariBaik: "Hari baik untuk memimpin rapat, memberikan presentasi, atau mengambil keputusan strategis. Hindari membuat keputusan tanpa konsultasi.", 
+            progress: { umum: 85, rejeki: 90, kesehatan: 65, jodoh: 75, pekerjaan: 95, tantangan: 80, psikologis: 85, hariBaik: 80 } 
+        },
+        "Sabtu Legi": { 
+            neptu: 14, 
+            umum: "Pribadi yang praktis, terorganisir, dan memiliki kemampuan untuk merencanakan dengan baik. Suka menciptakan struktur dan ketertiban. Namun, terkadang terlalu kaku dan kurang fleksibel.", 
+            rejeki: "Rezeki didapat melalui perencanaan yang baik dan manajemen yang efisien. Cocok untuk manajer, administrator, atau profesi yang membutuhkan organisasi. Anda memiliki kemampuan untuk menciptakan stabilitas finansial melalui pendekatan yang terstruktur dan efisien. Investasi pada perencanaan keuangan dan manajemen aset akan memberikan imbal hasil tertinggi. Pertimbangkan untuk menciptakan sistem atau bisnis yang berjalan dengan efisien dan terorganisir.", 
+            kesehatan: "Perlu menjaga kesehatan fisik dan menghindari stres karena terlalu fokus pada ketertiban. Rentan terhadap masalah otot dan tulang karena terlalu kaku.", 
+            jodoh: "Cocok dengan Senin Legi, Selasa Pahing, dan Kamis Wage. Mencari pasangan yang menghargai struktur yang Anda ciptakan namun juga membantu Anda lebih fleksibel. Hubungan Anda akan didasarkan pada kestabilan dan keamanan. Pasangan ideal adalah seseorang yang menghargai kemampuan perencanaan Anda namun juga membawa spontanitas dalam hubungan. Bersama-sama, Anda dapat menciptakan kehidupan yang terstruktur namun tetap fleksibel.", 
+            pekerjaan: "Cocok sebagai manajer, administrator, atau profesi yang membutuhkan organisasi dan perencanaan yang baik.", 
+            tantangan: "Harus belajar untuk lebih fleksibel dan beradaptasi dengan perubahan. Terlalu kaku bisa membuat Anda kesulitan menghadapi situasi tak terduga.", 
+            psikologis: "Memiliki kemampuan organisasi dan perencanaan yang tinggi. Sukses adalah menciptakan struktur dan ketertiban dari kekacauan.", 
+            hariBaik: "Hari baik untuk perencanaan, organisasi, atau kegiatan yang membutuhkan struktur. Hindari membuat keputusan besar saat terlalu kaku dan tidak fleksibel.", 
+            progress: { umum: 75, rejeki: 80, kesehatan: 70, jodoh: 75, pekerjaan: 85, tantangan: 70, psikologis: 75, hariBaik: 80 } 
+        },
+        "Sabtu Pahing": { 
+            neptu: 18, 
+            umum: "Pribadi yang ambisius, pekerja keras, dan memiliki fokus yang kuat pada tujuan. Suka tantangan dan tidak mudah menyerah. Namun, terkadang terlalu fokus pada kerja dan mengabaikan aspek lain kehidupan.", 
+            rejeki: "Rezeki didapat melalui kerja keras dan fokus yang luar biasa. Cocok untuk wirausaha, manajer, atau profesi yang membutuhkan dedikasi tinggi. Anda memiliki energi yang luar biasa untuk membangun kekayaan melalui etos kerja yang tak kenal lelah. Investasi pada usaha yang membutuhkan ketekunan dan pembangunan jangka panjang akan sangat menguntungkan. Pertimbangkan untuk menciptakan sistem atau bisnis yang dapat berjalan otomatis setelah dibangun dengan kerja keras Anda.", 
+            kesehatan: "Perlu menjaga keseimbangan antara kerja dan istirahat. Rentan terhadap kelelahan kronis dan stres kerja.", 
+            jodoh: "Cocok dengan Senin Pahing, Selasa Legi, dan Kamis Wage. Mencari pasangan yang mendukung ambisi Anda namun juga membantu Anda menikmati hidup. Hubungan Anda akan didasarkan pada tujuan bersama dan pencapaian. Pasangan ideal adalah seseorang yang menghargai etos kerja Anda namun juga mengingatkan untuk menikmati momen. Bersama-sama, Anda dapat mencapai kesuksesan besar tanpa mengorbankan kebahagiaan pribadi.", 
+            pekerjaan: "Cocok sebagai wirausaha, manajer tingkat tinggi, atau profesi yang membutuhkan dedikasi dan fokus tinggi.", 
+            tantangan: "Harus belajar untuk menyeimbangkan kerja dan kehidhidupan pribadi. Terlalu fokus pada kerja bisa membuat Anda kehilangan momen berharga.", 
+            psikologis: "Memiliki etos kerja dan fokus yang sangat tinggi. Sukses adalah mencapai tujuan melalui kerja keras dan dedikasi.", 
+            hariBaik: "Hari baik untuk memulai proyek besar, negosiasi bisnis, atau fokus pada pencapaian target. Hindari bekerja berlebihan tanpa istirahat.", 
+            progress: { umum: 85, rejeki: 90, kesehatan: 60, jodoh: 70, pekerjaan: 95, tantangan: 85, psikologis: 80, hariBaik: 75 } 
+        },
+        "Sabtu Pon": { 
+            neptu: 16, 
+            umum: "Pribadi yang kreatif, komunikatif, dan memiliki kemampuan untuk menghubungkan ide-ide berbeda. Suka menjelajahi pengetahuan dan memiliki perspektif yang luas. Namun, terkadang terlalu banyak ide dan kurang fokus.", 
+            rejeki: "Rezeki mengalir melalui kreativitas dan kemampuan menghubungkan ide. Cocok untuk wirausaha kreatif, pemasaran, atau profesi yang membutuhkan pemikiran inovatif. Anda memiliki kemampuan unik untuk mengidentifikasi peluang finansial dengan menghubungkan konsep yang berbeda. Investasi pada teknologi kreatif dan pemasaran inovatif akan memberikan imbal hasil tertinggi. Pertimbangkan untuk menciptakan bisnis yang menggabungkan berbagai bidang pengetahuan.", 
+            kesehatan: "Perlu menjaga kesehatan mental dan menghindari stres karena terlalu banyak ide. Rentan terhadap kecemasan dan sulit tidur.", 
+            jodoh: "Cocok dengan Senin Pon, Selasa Wage, dan Kamis Kliwon. Mencari pasangan yang menikmati kekayaan ide Anda namun juga membantu Anda fokus. Hubungan Anda akan penuh dengan percakapan menarik dan eksplorasi intelektual. Pasangan ideal adalah seseorang yang menghargai kreativitas Anda dan membantu Anda mengimplementasikan ide-ide terbaik. Bersama-sama, Anda dapat menciptakan kehidupan yang kaya akan inovasi dan pertumbuhan.", 
+            pekerjaan: "Cocok sebagai wirausaha kreatif, pemasar, atau profesi yang membutuhkan kemampuan menghubungkan ide dan pemikiran inovatif.", 
+            tantangan: "Harus belajar untuk fokus pada satu ide pada satu waktu dan tidak terlalu menyebar. Terlalu banyak ide bisa membuat Anda tidak menyelesaikan apa-apa.", 
+            psikologis: "Memiliki kreativitas dan kemampuan menghubungkan ide yang tinggi. Sukses adalah menemukan solusi inovatif dengan menggabungkan konsep berbeda.", 
+            hariBaik: "Hari baik untuk brainstorming, eksplorasi ide, atau kegiatan kreatif. Hindari membuat keputusan besar saat terlalu banyak ide yang belum terorganisir.", 
+            progress: { umum: 80, rejeki: 80, kesehatan: 65, jodoh: 75, pekerjaan: 85, tantangan: 75, psikologis: 85, hariBaik: 75 } 
+        },
+        "Sabtu Wage": { 
+            neptu: 13, 
+            umum: "Pribadi yang tenang, sabar, dan memiliki spiritualitas yang tinggi. Suka merenung dan memiliki pemahaman mendalam tentang kehidupan. Namun, terkadang terlalu pasif dan kurang ambisius.", 
+            rejeki: "Rezeki datang melalui jalur spiritual dan pekerjaan yang membutuhkan kesabaran. Cocok untuk konsultan spiritual, terapis, atau guru. Anda memiliki kemampuan alami untuk menciptakan stabilitas finansial melalui pendekatan yang tenang dan terukur. Investasi jangka panjang dan rencana pensiun akan menjadi prioritas Anda. Pertimbangkan untuk mencari sumber penghasilan yang sejalan dengan nilai-nilai spiritual Anda.", 
+            kesehatan: "Perlu menjaga kesehatan spiritual dan emosional. Rentan terhadap depresi jika terlalu banyak menyendiri.", 
+            jodoh: "Cocok dengan Senin Wage, Selasa Kliwon, dan Kamis Legi. Mencari pasangan yang seimbang antara spiritual dan praktis. Hubungan Anda akan didasarkan pada pemahaman mendalam dan koneksi spiritual. Pasangan ideal adalah seseorang yang menghargai kedamaian batin Anda dan mendukung praktik spiritual Anda. Bersama-sama, Anda dapat menciptakan hubungan yang harmonis dan bermakna.", 
+            pekerjaan: "Cocok sebagai konselor, guru spiritual, penasihat, atau profesi yang membutuhkan kesabaran dan kebijaksanaan.", 
+            tantangan: "Harus belajar untuk lebih proaktif dan mengambil inisiatif. Terlalu pasif bisa membuat Anda ketinggalan kesempatan.", 
+            psikologis: "Memiliki kedamaian batin dan kebijaksanaan. Sukses adalah mencapai harmoni antara batin dan dunia luar.", 
+            hariBaik: "Hari baik untuk meditasi, refleksi, atau kegiatan spiritual. Hindari membuat keputusan besar saat merasa tidak seimbang.", 
+            progress: { umum: 75, rejeki: 70, kesehatan: 75, jodoh: 80, pekerjaan: 75, tantangan: 60, psikologis: 90, hariBaik: 85 } 
+        },
+        "Sabtu Kliwon": { 
+            neptu: 17, 
+            umum: "Pribadi yang karismatik, intuitif, dan memiliki pengaruh spiritual yang kuat. Suka menginspirasi orang lain dan membawa perubahan positif. Namun, terkadang terlalu idealis dan kurang praktis.", 
+            rejeki: "Rezeki mengalir melalui pengaruh spiritual dan kemampuan menginspirasi. Cocok untuk guru spiritual, motivator, atau pemimpin komunitas. Anda memiliki kemampuan unik untuk menciptakan sumber penghasilan dari pengaruh spiritual Anda. Investasi pada pengembangan diri dan jaringan spiritual akan memberikan imbal hasil tertinggi. Pertimbangkan untuk mencari sumber penghasilan yang sejalan dengan misi spiritual Anda.", 
+            kesehatan: "Perlu menjaga kesehatan spiritual dan emosional. Rentan terhadap kelelahan emosional karena terlalu banyak membantu orang lain.", 
+            jodoh: "Cocok dengan Senin Kliwon, Selasa Pon, dan Kamis Pahing. Mencari pasangan yang menghargai spiritualitas Anda namun juga membantu Anda tetap terhubung dengan dunia praktis. Hubungan Anda akan didasarkan pada pertumbuhan spiritual dan pengaruh positif. Pasangan ideal adalah seseorang yang menghargai misi spiritual Anda dan mendukung perjalanan Anda. Bersama-sama, Anda dapat menciptakan hubungan yang transformatif dan bermakna.", 
+            pekerjaan: "Cocok sebagai guru spiritual, motivator, pemimpin komunitas, atau profesi yang membutuhkan kepemimpinan spiritual dan pengaruh positif.", 
+            tantangan: "Harus belajar untuk lebih praktis dan tidak terlalu idealis. Terlalu spiritual bisa membuat kesulitan dalam kehidupan sehari-hari.", 
+            psikologis: "Memiliki spiritualitas dan pengaruh positif yang tinggi. Sukses adalah membawa perubahan positif dalam kehidupan orang lain.", 
+            hariBaik: "Hari baik untuk aktivitas spiritual, menginspirasi orang lain, atau memimpin komunitas. Hindari membuat keputusan besar saat terlalu idealis.", 
+            progress: { umum: 85, rejeki: 80, kesehatan: 70, jodoh: 75, pekerjaan: 85, tantangan: 75, psikologis: 90, hariBaik: 85 } 
+        }
+    };
+
+    // --- FUNGSI PERHITUNGAN WETON ---
+    function hitungWeton(tanggal) {
+        const d = tanggal.getDate();
+        const m = tanggal.getMonth();
+        const y = tanggal.getFullYear();
+
+        const indeksHari = tanggal.getDay();
+        const hariNama = dataHari[indeksHari].nama;
+        const hariNeptu = dataHari[indeksHari].neptu;
+
+        const daysTillThisMonth = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+        let dayCount = Math.floor((y - 1) * 365 + Math.floor((y - 1) / 4) - Math.floor((y - 1) / 100) + Math.floor((y - 1) / 400) + daysTillThisMonth[m] + d);
+        
+        if (m > 1 && (y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0))) {
+            dayCount++;
+        }
+
+        const indeksPasaran = dayCount % 5;
+        const pasaranNama = dataPasaran[indeksPasaran].nama;
+        const pasaranNeptu = dataPasaran[indeksPasaran].neptu;
+
+        const neptu = hariNeptu + pasaranNeptu;
+        const weton = `${hariNama} ${pasaranNama}`;
+
+        return { weton, neptu, hari: hariNama, pasaran: pasaranNama };
+    }
+
+    // --- FUNGSI UNTUK MENAMPILKAN DASHBOARD (DIPERBARUI) ---
+    function tampilkanDashboard(data) {
+        const resultSection = document.getElementById('dashboard-result');
+        const inputSection = document.getElementById('input-section');
+
+        inputSection.style.display = 'none';
+        resultSection.style.display = 'block';
+
+        // Isi Header
+        document.getElementById('result-nama').textContent = data.nama;
+        document.getElementById('result-weton').textContent = data.weton;
+        document.getElementById('result-neptu').textContent = data.neptu;
+
+        const interpretasi = databaseWeton[data.weton] || databaseWeton["Senin Legi"]; // Fallback jika tidak ditemukan
+        const sections = ['umum', 'rejeki', 'kesehatan', 'jodoh', 'pekerjaan', 'tantangan', 'psikologis', 'hari-baik'];
+        const proverbs = [
+            '"Wong wicaksana tinimbang wong sugih."', '"Rejeki iku kang paring, dudu kang golek."', '"Nduwur wekasane, ngisor amergane."',
+            '"Tresno iku jalaran saka kulino, crah iku jalaran saka kurang paham."', '"Golong gilig gotong royong."', '"Alon-alon waton kelakon."',
+            '"Mikul dhuwur mendhem jero."', '"Mangan ora mangan sing penting ngumpul."'
+        ];
+
+        sections.forEach((section, index) => {
+            const contentEl = document.getElementById(`${section}-content`);
+            const progressEl = document.getElementById(`${section}-progress`);
+            const percentEl = document.getElementById(`${section}-percent`);
+            
+            // Set text content
+            contentEl.innerHTML = `${interpretasi[section.replace('-', '')]}`;
+            
+            // Animate progress bar
+            setTimeout(() => {
+                const progressValue = interpretasi.progress[section.replace('-', '')];
+                progressEl.style.width = `${progressValue}%`;
+                percentEl.textContent = `${progressValue}%`;
+            }, 300 * (index + 1)); // Stagger animation
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- Event Listener untuk Tombol Hitung ---
+    document.getElementById('calculateBtn').addEventListener('click', function() {
+        const nama = document.getElementById('nama').value;
+        const tanggalLahir = document.getElementById('tanggalLahir').value;
+        const jenisKelamin = document.getElementById('jenisKelamin').value;
+
+        if (!nama || !tanggalLahir || !jenisKelamin) {
+            alert('Mohon lengkapi semua data terlebih dahulu.');
+            return;
+        }
+
+        const tglLahir = new Date(tanggalLahir + 'T00:00:00');
+        const hasilWeton = hitungWeton(tglLahir);
+
+        const dataPengguna = { nama, jenisKelamin, ...hasilWeton };
+        tampilkanDashboard(dataPengguna);
+    });
+
+    // --- Event Listener untuk Tombol Reset ---
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        document.getElementById('weton-form').reset();
+        document.getElementById('dashboard-result').style.display = 'none';
+        document.getElementById('input-section').style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // --- Event Listener untuk Tombol Bagikan ---
+    document.getElementById('shareBtn').addEventListener('click', function() {
+        const nama = document.getElementById('result-nama').textContent;
+        const weton = document.getElementById('result-weton').textContent;
+        const neptu = document.getElementById('result-neptu').textContent;
+        
+        // Membuat pesan yang lebih menarik dan motivasional
+        const shareText = `🌟 PETA JIWAKU TERUNGKAP! 🌟\n\nSaya, ${nama}, lahir pada hari ${weton} dengan Neptu ${neptu}. Analisis mendalam ini telah membuka mata saya tentang potensi hidup, arah rejeki, dan jodoh yang tepat!\n\n💰 Rejeki saya mengalir melalui [sesuai analisis weton]\n❤️ Kecocokan jodoh tertinggi dengan [sesuai analisis weton]\n\nYuk, temukan juga PETA JIWA Anda dan rahasia keberuntungan yang tersembunyi! Siapa tahu jodoh Anda ada di antara teman-teman Anda yang sudah menghitung wetonnya 😉\n\n👉 Coba sekarang di: ${window.location.href}\n\n#PetaJiwa #WetonJawa #Rejeki #Jodoh #PrimbonJawa #RahasiaKehidupan`;
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'Peta Jiwa Saya - Rahasia Kehidupan Terungkap!',
+                text: shareText,
+                url: window.location.href
+            }).then(() => {
+                // Tampilkan pesan sukses
+                showNotification('Terima kasih sudah berbagi! Semoga keberuntungan menyertai Anda dan orang-orang tersayang.');
+            })
+            .catch(err => {
+                console.log('Error sharing:', err);
+                // Fallback ke salin ke clipboard
+                copyToClipboard(shareText);
+            });
+        } else {
+            // Fallback ke salin ke clipboard
+            copyToClipboard(shareText);
+        }
+    });
+    
+    // Fungsi untuk menyalin ke clipboard
+    function copyToClipboard(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        
+        showNotification('Tautan dan analisis telah disalin! Bagikan ke teman-teman Anda dan ajak mereka untuk menemukan Peta Jiwa mereka.');
+    }
+    
+    // Fungsi untuk menampilkan notifikasi
+    function showNotification(message) {
+        // Cek apakah elemen notifikasi sudah ada
+        let notification = document.getElementById('notification');
+        
+        // Jika belum ada, buat elemen baru
+        if (!notification) {
+            notification = document.createElement('div');
+            notification.id = 'notification';
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.left = '50%';
+            notification.style.transform = 'translateX(-50%)';
+            notification.style.backgroundColor = 'var(--primary-color)';
+            notification.style.color = 'white';
+            notification.style.padding = '15px 25px';
+            notification.style.borderRadius = '50px';
+            notification.style.boxShadow = 'var(--shadow-heavy)';
+            notification.style.zIndex = '9999';
+            notification.style.maxWidth = '90%';
+            notification.style.textAlign = 'center';
+            notification.style.fontWeight = '600';
+            notification.style.opacity = '0';
+            notification.style.transition = 'opacity 0.3s ease';
+            document.body.appendChild(notification);
+        }
+        
+        notification.textContent = message;
+        notification.style.opacity = '1';
+        
+        // Sembunyikan notifikasi setelah 5 detik
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 300);
+        }, 5000);
+    }
+
+    // Tambahkan CTA untuk mengikuti TikTok di bagian footer
+    window.addEventListener('load', function() {
+        const footerMessage = document.querySelector('.footer-message');
+        if (footerMessage) {
+            const tiktokCTA = document.createElement('div');
+            tiktokCTA.className = 'tiktok-cta';
+            tiktokCTA.style.marginTop = '20px';
+            tiktokCTA.style.padding = '15px';
+            tiktokCTA.style.borderRadius = '10px';
+            tiktokCTA.style.background = 'var(--gradient-primary)';
+            tiktokCTA.style.color = 'white';
+            tiktokCTA.style.textAlign = 'center';
+            tiktokCTA.style.fontWeight = '600';
+            tiktokCTA.innerHTML = `
+                <p style="margin: 0 0 10px 0;">🔥 INGATLAH! Ini hanyalah peta, bukan takdir. Keputusan ada di tangan Anda! 🔥</p>
+                <p style="margin: 0 0 15px 0;">Dapatkan update harian tentang primbon Jawa, ramalan keberuntungan, dan tips meningkatkan potensi hidup Anda dengan mengikuti kami di TikTok!</p>
+                <a href="https://www.tiktok.com/@berkah.jawa" target="_blank" style="display: inline-block; background: white; color: var(--primary-color); padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: var(--transition);">
+                    <i class="fab fa-tiktok"></i> IKUTI KAMI DI TIKTOK
+                </a>
+            `;
+            footerMessage.appendChild(tiktokCTA);
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
